@@ -49,7 +49,8 @@ make deploy   # build from the last commit, check in a browser, publish
   `src/sim/` holds the arithmetic behind them, tested in `test/`.
 - `src/cover.ts`, `src/styles/`, `src/hooks.ts`: the cover, the styles this book adds, and
   the points where the build calls into the book, including the addresses of the first
-  edition's chapters.
+  edition's chapters and the book's own address, which opens the edition in the
+  reader's language.
 - `tools/`: `check_text.py` (wording and leftovers the build does not catch) and
   `lastline.ts` (no wrapped block ends in a line of one character).
 
