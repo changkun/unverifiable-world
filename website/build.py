@@ -879,6 +879,24 @@ def split_refs(text, lang):
     return text, ""
 
 
+MATH = re.compile(r"\$\$.+?\$\$|(?<![\\$])\$(?!\s)[^$\n]+?(?<!\s)\$(?!\d)", re.S)
+CODE = re.compile(r"(<script\b.*?</script>|<style\b.*?</style>|```.*?```|`[^`\n]+`)", re.S)
+
+
+def md_html(text):
+    """Markdown 转 html，公式原样保留：否则 \\\\ 会被吃掉一个反斜杠，下划线会变成斜体。"""
+    kept = []
+
+    def keep(m):
+        kept.append(html.escape(m.group(0), quote=False))
+        return f"uwmath{len(kept) - 1}x"
+
+    parts = CODE.split(text)
+    text = "".join(p if i % 2 else MATH.sub(keep, p) for i, p in enumerate(parts))
+    out = markdown.markdown(text, extensions=MD_EXT)
+    return re.sub(r"uwmath(\d+)x", lambda m: kept[int(m.group(1))], out)
+
+
 def render_md(lang, mdpath, title, fname):
     """返回 (正文 html, 参考文献 html, 是否为缺失翻译占位)。"""
     if not os.path.isfile(mdpath):
@@ -888,11 +906,11 @@ def render_md(lang, mdpath, title, fname):
 
     text = open(mdpath, encoding="utf-8").read()
     head, refs = split_refs(text, lang)
-    prose = markdown.markdown(head, extensions=MD_EXT)
+    prose = md_html(head)
     if refs:
         refs_html = (
             '<section class="refs">'
-            + _add_ref_ids(markdown.markdown(refs, extensions=MD_EXT))
+            + _add_ref_ids(md_html(refs))
             + "</section>"
         )
     else:
