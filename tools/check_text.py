@@ -8,6 +8,10 @@ Source checks (zh/**/*.md, or the files given; chapters at status outline are sk
   - words that show the writing process, an author speaking of himself, a reader told what
     to feel, "obviously"
   - the first edition's coinages, jargon, and the "not X but Y" turn
+Checks of the English edition (en/**/*.md):
+  - Chinese characters or punctuation, em dashes
+  - the same headings, figures, citations and tables as the Chinese page
+  - words that show the writing process or tell the reader what to feel, and filler
 Built-site checks (site_dir, default _site):
   - a literal "@sec-", "@fig-", ... or a citation key left in a page's text
   - a literal "**" left in a page's text (a bold that did not close)
@@ -82,6 +86,34 @@ for f in files:
             # (伪草根运动 takes its English name from a brand of 人造草皮).
             if m and want.split('（')[0] not in text:
                 report(where, f'"{m.group(0)}": {want}', text)
+
+VOICE_EN = r"(?i)\bin this chapter\b|\bas we (?:saw|have seen)\b|\bit is worth noting\b|\binterestingly\b|\bneedless to say\b|\bin other words\b|\bdelve\b|\bcrucial(?:ly)?\b|\bleverage\b|\brobust\b|\bnot just\b|\bnot only\b"
+
+def marks(path):
+    """What a page and its translation must share."""
+    s = open(path, encoding='utf8').read()
+    return {
+        'section ids': re.findall(r'\{#([\w-]+)\}', s),
+        'heading levels': re.findall(r'^(#+) ', s, re.M),
+        'figures': re.findall(r'^//\| (?:figure|label): (\S+)', s, re.M),
+        'references': sorted(set(re.findall(r'(?<![\w@])@([A-Za-z0-9_][\w:-]*\w)', s))),
+        'table rows': len(re.findall(r'^\|', s, re.M)),
+        'list items': len(re.findall(r'^(?:- |\d+\. )', s, re.M)),
+        'status': re.findall(r'^status: (\w+)', s, re.M),
+    }
+
+if not [a for a in args if a.endswith('.md')]:
+    for f in sorted(glob.glob('en/**/*.md', recursive=True)):
+        for i, line in enumerate(open(f, encoding='utf8').read().split('\n'), 1):
+            for pat, msg in [(r'[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]', 'Chinese character in the English edition'),
+                             ('\u2014', 'em dash'), (VOICE_EN, 'filler, or the writing process showing')]:
+                m = re.search(pat, line)
+                if m:
+                    report(f'{f}:{i}', f'"{m.group(0)}": {msg}', line)
+        ours, theirs = marks(f), marks('zh' + f[2:])
+        for what in ours:
+            if ours[what] != theirs[what]:
+                report(f, f'{what} differ from the Chinese page: {ours[what]} / {theirs[what]}')
 
 for p in sorted(glob.glob(os.path.join(site, '**/*.html'), recursive=True)):
     s = open(p, encoding='utf8').read()
