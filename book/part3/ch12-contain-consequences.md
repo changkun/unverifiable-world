@@ -43,7 +43,7 @@ $$p^{k}.$$
       <input class="uvw-layers-n" type="range" min="2" max="6" value="4" step="1">
       <b class="uvw-n">4</b>
     </label>
-    <label class="uvw-check-l"><input class="uvw-correlate" type="checkbox"> 让漏洞对齐（共因失效）</label>
+    <label class="uvw-check-l"><input class="uvw-correlate" type="checkbox"> 让漏洞对齐（共模故障）</label>
     <button class="uvw-rand" type="button">随机漏洞位置</button>
     <div class="uvw-readout">
       <span>结论：<b class="uvw-v-verdict">–</b></span>
@@ -95,7 +95,8 @@ $$p^{k}.$$
   var correlate=root.querySelector('.uvw-correlate'),rand=root.querySelector('.uvw-rand');
   var TOP=52,BOT=332,LEFTX=26,RIGHTX=614,X0=150,X1=520,SW=34,R=26,VBH=380;
   var T={breach:'贯穿',contained:'被挡住',
-    nCorr:'漏洞全部对齐在同一高度，多层防御随即退化为一层，攻击直接贯穿。这就是共因失效。',
+    nCorr:'漏洞全部对齐在同一高度，多层防御只抵得上一层，攻击直接贯穿。这就是共模故障。',
+    nCorrHeld:'漏洞全部对齐在同一高度，多层防御只抵得上一层。这次攻击没有碰上漏洞；一旦碰上，就会穿过所有的层。移动攻击的高度试试。',
     nBreach:'这次攻击恰好穿过了每一层的漏洞。独立的漏洞很少如此对齐，换一个高度，攻击往往就会被挡住。',
     nContained:'攻击在某一层遇到实体而被阻挡。独立的漏洞很少对齐，这正是纵深防御得以奏效的原因。'};
   var fracs=[];
@@ -110,7 +111,7 @@ $$p^{k}.$$
     var corr=correlate.checked;
     while(gLayers.firstChild)gLayers.removeChild(gLayers.firstChild);
     var holes=[];
-    for(var i=0;i<n;i++){holes.push({x:cx(i,n),y:corr?ry:centerY(fracs[i])});}
+    for(var i=0;i<n;i++){holes.push({x:cx(i,n),y:centerY(corr?fracs[0]:fracs[i])});}
     var block=-1;
     for(var j=0;j<n;j++){if(Math.abs(ry-holes[j].y)>R){block=j;break;}}
     var breach=block<0;
@@ -137,7 +138,7 @@ $$p^{k}.$$
     verdict.setAttribute('class','uvw-verdict '+(breach?'uvw-breach':'uvw-safe'));
     vVerdict.textContent=breach?T.breach:T.contained;
     vVerdict.className='uvw-v-verdict '+(breach?'uvw-breach':'uvw-safe');
-    note.textContent=corr?T.nCorr:(breach?T.nBreach:T.nContained);
+    note.textContent=corr?(breach?T.nCorr:T.nCorrHeld):(breach?T.nBreach:T.nContained);
   }
   attack.addEventListener('input',render);
   nSlider.addEventListener('input',render);

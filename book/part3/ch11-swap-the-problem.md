@@ -64,7 +64,7 @@ $$\Pr\big(Y=1 \mid \hat p=p\big)=p,$$
 <label>过度自信
 <input class="uvw-s-over" type="range" min="-100" max="100" value="60" step="1">
 </label>
-<label>温度校准
+<label>温度缩放
 <input class="uvw-s-temp" type="range" min="0" max="100" value="0" step="1">
 </label>
 <div class="uvw-readout">
@@ -118,26 +118,28 @@ $$\Pr\big(Y=1 \mid \hat p=p\big)=p,$$
   var t=(+sTemp.value)/100;
   return Math.pow(raw,1-t);
  }
- function curveD(g){var d='M'+sx(0).toFixed(1)+','+sy(0).toFixed(1);for(var i=1;i<=100;i++){var x=i/100;d+='L'+sx(x).toFixed(1)+','+sy(Math.pow(x,g)).toFixed(1);}return d;}
- function fillD(g){var d='M'+sx(0).toFixed(1)+','+sy(0).toFixed(1);for(var i=1;i<=100;i++){var x=i/100;d+='L'+sx(x).toFixed(1)+','+sy(Math.pow(x,g)).toFixed(1);}for(var j=100;j>=0;j--){var xx=j/100;d+='L'+sx(xx).toFixed(1)+','+sy(xx).toFixed(1);}return d+'Z';}
- function metrics(g){var ece=0,brier=0,n=50;for(var i=0;i<n;i++){var x=(i+0.5)/n;var y=Math.pow(x,g);ece+=Math.abs(x-y);brier+=(x-y)*(x-y);}return{ece:ece/n,brier:brier/n};}
+ // share that comes true when p is reported: above one half too low, below too high (g > 1: overconfident)
+ function F(x,g){var a=Math.pow(x,1/g),b=Math.pow(1-x,1/g);return a/(a+b);}
+ function curveD(g){var d='M'+sx(0).toFixed(1)+','+sy(0).toFixed(1);for(var i=1;i<=100;i++){var x=i/100;d+='L'+sx(x).toFixed(1)+','+sy(F(x,g)).toFixed(1);}return d;}
+ function fillD(g){var d='M'+sx(0).toFixed(1)+','+sy(0).toFixed(1);for(var i=1;i<=100;i++){var x=i/100;d+='L'+sx(x).toFixed(1)+','+sy(F(x,g)).toFixed(1);}for(var j=100;j>=0;j--){var xx=j/100;d+='L'+sx(xx).toFixed(1)+','+sy(xx).toFixed(1);}return d+'Z';}
+ function metrics(g){var ece=0,brier=0,n=50;for(var i=0;i<n;i++){var x=(i+0.5)/n;var y=F(x,g);ece+=Math.abs(x-y);brier+=(x-y)*(x-y)+y*(1-y);}return{ece:ece/n,brier:brier/n};}
  function upd(){
   var g=gammaEff();
   var col=Math.abs(g-1)<0.06?GREEN:(g>1?AMBER:PURPLE);
   curve.setAttribute('d',curveD(g));curve.style.stroke=col;
   fill.setAttribute('d',fillD(g));fill.style.fill=col;
-  var xs=0.70,ys=Math.pow(xs,g);
+  var xs=0.70,ys=F(xs,g);
   dot.setAttribute('cx',sx(xs));dot.setAttribute('cy',sy(ys));dot.style.fill=col;
   mv.setAttribute('x1',sx(xs));mv.setAttribute('x2',sx(xs));mv.setAttribute('y1',Y0);mv.setAttribute('y2',sy(ys));
   mh.setAttribute('x1',X0);mh.setAttribute('x2',sx(xs));mh.setAttribute('y1',sy(ys));mh.setAttribute('y2',sy(ys));
   var m=metrics(g),obs=Math.round(ys*100);
   vObs.textContent=obs;vEce.textContent=(m.ece*100).toFixed(1)+'%';vBrier.textContent=m.brier.toFixed(3);
   if(Math.abs(g-1)<0.06){
-   note.textContent='曲线贴合对角线：声称七成把握的事件，长期来看约有七成发生。赔率已经定准，但是否下注仍未决定。校准为风险定价，却不替人决定是否行动。';
+   note.textContent='曲线贴合对角线：声称七成把握的事件，长期来看约有七成发生。风险有多大，现在知道了；是否行动，仍要自己决定。';
   }else if(g>1){
-   note.textContent='曲线位于对角线下方，表明过度自信：声称七成，实际只有 '+obs+'% 发生。调节温度校准，可将其压回对角线。';
+   note.textContent='五成以上，曲线低于对角线；五成以下，曲线高于对角线。这表明过度自信：声称七成，实际只有 '+obs+'% 发生。调节温度缩放，可使它回到对角线上。';
   }else{
-   note.textContent='曲线位于对角线上方，表明信心不足：声称七成，实际有 '+obs+'% 发生。调节温度校准，可将其拉回对角线。';
+   note.textContent='五成以上，曲线高于对角线；五成以下，曲线低于对角线。这表明信心不足：声称七成，实际有 '+obs+'% 发生。调节温度缩放，可使它回到对角线上。';
   }
  }
  sOver.addEventListener('input',upd);sTemp.addEventListener('input',upd);upd();

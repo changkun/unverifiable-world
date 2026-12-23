@@ -118,26 +118,28 @@ In the figure below, the horizontal axis is stated confidence and the vertical a
   var t=(+sTemp.value)/100;
   return Math.pow(raw,1-t);
  }
- function curveD(g){var d='M'+sx(0).toFixed(1)+','+sy(0).toFixed(1);for(var i=1;i<=100;i++){var x=i/100;d+='L'+sx(x).toFixed(1)+','+sy(Math.pow(x,g)).toFixed(1);}return d;}
- function fillD(g){var d='M'+sx(0).toFixed(1)+','+sy(0).toFixed(1);for(var i=1;i<=100;i++){var x=i/100;d+='L'+sx(x).toFixed(1)+','+sy(Math.pow(x,g)).toFixed(1);}for(var j=100;j>=0;j--){var xx=j/100;d+='L'+sx(xx).toFixed(1)+','+sy(xx).toFixed(1);}return d+'Z';}
- function metrics(g){var ece=0,brier=0,n=50;for(var i=0;i<n;i++){var x=(i+0.5)/n;var y=Math.pow(x,g);ece+=Math.abs(x-y);brier+=(x-y)*(x-y);}return{ece:ece/n,brier:brier/n};}
+ // share that comes true when p is reported: above one half too low, below too high (g > 1: overconfident)
+ function F(x,g){var a=Math.pow(x,1/g),b=Math.pow(1-x,1/g);return a/(a+b);}
+ function curveD(g){var d='M'+sx(0).toFixed(1)+','+sy(0).toFixed(1);for(var i=1;i<=100;i++){var x=i/100;d+='L'+sx(x).toFixed(1)+','+sy(F(x,g)).toFixed(1);}return d;}
+ function fillD(g){var d='M'+sx(0).toFixed(1)+','+sy(0).toFixed(1);for(var i=1;i<=100;i++){var x=i/100;d+='L'+sx(x).toFixed(1)+','+sy(F(x,g)).toFixed(1);}for(var j=100;j>=0;j--){var xx=j/100;d+='L'+sx(xx).toFixed(1)+','+sy(xx).toFixed(1);}return d+'Z';}
+ function metrics(g){var ece=0,brier=0,n=50;for(var i=0;i<n;i++){var x=(i+0.5)/n;var y=F(x,g);ece+=Math.abs(x-y);brier+=(x-y)*(x-y)+y*(1-y);}return{ece:ece/n,brier:brier/n};}
  function upd(){
   var g=gammaEff();
   var col=Math.abs(g-1)<0.06?GREEN:(g>1?AMBER:PURPLE);
   curve.setAttribute('d',curveD(g));curve.style.stroke=col;
   fill.setAttribute('d',fillD(g));fill.style.fill=col;
-  var xs=0.70,ys=Math.pow(xs,g);
+  var xs=0.70,ys=F(xs,g);
   dot.setAttribute('cx',sx(xs));dot.setAttribute('cy',sy(ys));dot.style.fill=col;
   mv.setAttribute('x1',sx(xs));mv.setAttribute('x2',sx(xs));mv.setAttribute('y1',Y0);mv.setAttribute('y2',sy(ys));
   mh.setAttribute('x1',X0);mh.setAttribute('x2',sx(xs));mh.setAttribute('y1',sy(ys));mh.setAttribute('y2',sy(ys));
   var m=metrics(g),obs=Math.round(ys*100);
   vObs.textContent=obs;vEce.textContent=(m.ece*100).toFixed(1)+'%';vBrier.textContent=m.brier.toFixed(3);
   if(Math.abs(g-1)<0.06){
-   note.textContent='The curve lies on the diagonal: say 70% and about seven in ten really come true. The odds are set, but whether to take this bet stays open. Calibration prices risk without deciding for you whether to act.';
+   note.textContent='The curve lies on the diagonal: say 70% and about seven in ten really come true. You now know how large the risk is. Whether to act is still yours to decide.';
   }else if(g>1){
-   note.textContent='The curve sags below the diagonal, you are overconfident: you say 70%, yet only '+obs+'% come true. Drag temperature scaling to press it back onto the diagonal.';
+   note.textContent='Above 50% the curve lies below the diagonal, and below 50% above it: you are overconfident. You say 70%, yet only '+obs+'% come true. Drag temperature scaling to bring it back onto the diagonal.';
   }else{
-   note.textContent='The curve bows above the diagonal, you are underconfident: you say 70%, yet '+obs+'% come true. Drag temperature scaling to pull it back onto the diagonal.';
+   note.textContent='Above 50% the curve lies above the diagonal, and below 50% below it: you are underconfident. You say 70%, yet '+obs+'% come true. Drag temperature scaling to bring it back onto the diagonal.';
   }
  }
  sOver.addEventListener('input',upd);sTemp.addEventListener('input',upd);upd();

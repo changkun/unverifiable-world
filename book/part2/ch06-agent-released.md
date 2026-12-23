@@ -52,7 +52,7 @@ $$a(p,c)=\textsf{ask}\iff \tau_{\text{lo}} \le p < \tau_{\text{hi}}\ \wedge\ c \
 
 $$a(p,c)=\textsf{block}\iff p < \tau_{\text{lo}}\ \vee\ c > c_{\max}.$$
 
-也就是说，危害未超过上限时，信心高就允许，信心居中就先问人；信心太低，或者危害超过上限，就阻止。图中横轴是信心，纵轴是潜在危害，虚线是各道门槛。网页上的交互图把信心写作「置信度」，并省去了低门槛 $\tau_{\text{lo}}$，相当于把它设为零：在那张图里，信心再低也只是询问。
+也就是说，危害未超过上限时，信心高就允许，信心居中就先问人；信心太低，或者危害超过上限，就阻止。图中横轴是信心，纵轴是潜在危害，虚线是各道门槛。
 
 ![允许 / 询问 / 阻止：按信心与危害分级自治](../figures/f06-allow-ask-block.svg)
 
@@ -62,27 +62,33 @@ $$a(p,c)=\textsf{block}\iff p < \tau_{\text{lo}}\ \vee\ c > c_{\max}.$$
  <svg viewBox="0 0 640 380" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
  <rect class="uvw-r-allow" x="70" y="45" width="540" height="285"></rect>
  <rect class="uvw-r-ask" x="70" y="45" width="540" height="285"></rect>
+ <rect class="uvw-r-low" x="70" y="45" width="540" height="285"></rect>
  <rect class="uvw-r-block" x="70" y="45" width="540" height="285"></rect>
  <line class="uvw-line-tau" y1="45" y2="330" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.7"></line>
+ <line class="uvw-line-lo" y1="45" y2="330" stroke="#6366f1" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.7"></line>
  <line class="uvw-line-cmax" x1="70" x2="610" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="5 4" opacity="0.7"></line>
  <text class="uvw-lab-allow uvw-rlab" text-anchor="middle">允许</text>
  <text class="uvw-lab-ask uvw-rlab" text-anchor="middle">询问</text>
  <text class="uvw-lab-block uvw-rlab" text-anchor="middle">阻止</text>
+ <text class="uvw-lab-low uvw-rlab" text-anchor="middle">阻止</text>
  <g class="uvw-axes" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.4">
  <line x1="70" y1="330" x2="610" y2="330"></line>
  <line x1="70" y1="45" x2="70" y2="330"></line>
  </g>
  <circle class="uvw-dot" r="8"></circle>
- <text class="uvw-xlab" x="340" y="366" text-anchor="middle">置信度 p（越往右越有把握）→</text>
+ <text class="uvw-xlab" x="340" y="366" text-anchor="middle">信心 p（越往右越有把握）→</text>
  <text class="uvw-ylab" x="20" y="187" text-anchor="middle" transform="rotate(-90 20 187)">潜在危害 c →</text>
  <rect class="uvw-hit" x="70" y="45" width="540" height="285" fill="transparent" style="cursor:crosshair;touch-action:none"></rect>
  </svg>
  </div>
  <div class="uvw-controls">
- <label>自动允许所需置信度 τ_hi
+ <label><span>低于它就阻止的信心 τ<sub>lo</sub></span>
+ <input class="uvw-lo" type="range" min="0" max="100" value="25" step="1">
+ </label>
+ <label><span>自动允许所需的信心 τ<sub>hi</sub></span>
  <input class="uvw-tau" type="range" min="0" max="100" value="60" step="1">
  </label>
- <label>危害上限 c_max
+ <label><span>危害上限 c<sub>max</sub></span>
  <input class="uvw-cmax" type="range" min="0" max="100" value="60" step="1">
  </label>
  <div class="uvw-readout">
@@ -90,7 +96,7 @@ $$a(p,c)=\textsf{block}\iff p < \tau_{\text{lo}}\ \vee\ c > c_{\max}.$$
  <span class="uvw-verdict">判定 <b class="uvw-vv">–</b></span>
  </div>
  <p class="uvw-note"></p>
- <p class="uvw-hint">拖动圆点以放置一个动作。调高 τ_hi，询问区随之变宽：更安全，但需要更多人工确认。调低 c_max，阻止区将覆盖整个平面：绝对安全，却一事无成。</p>
+ <p class="uvw-hint">拖动圆点以放置一个动作。调高 τ<sub>hi</sub>，询问区随之变宽：更安全，但需要更多人工确认。调低 c<sub>max</sub>，阻止区将覆盖整个平面：绝对安全，却一事无成。</p>
  </div>
 </div>
 </figure>
@@ -100,16 +106,16 @@ $$a(p,c)=\textsf{block}\iff p < \tau_{\text{lo}}\ \vee\ c > c_{\max}.$$
 .uvw-viz svg{width:100%;height:auto;color:var(--ink,#1a1a1a);display:block}
 .uvw-viz .uvw-r-allow{fill:#10b981;opacity:0.16}
 .uvw-viz .uvw-r-ask{fill:#d97706;opacity:0.16}
-.uvw-viz .uvw-r-block{fill:#ef4444;opacity:0.16}
+.uvw-viz .uvw-r-block,.uvw-viz .uvw-r-low{fill:#ef4444;opacity:0.16}
 .uvw-viz .uvw-rlab{font-size:14px;font-weight:600;pointer-events:none}
 .uvw-viz .uvw-lab-allow{fill:#10b981}
 .uvw-viz .uvw-lab-ask{fill:#d97706}
-.uvw-viz .uvw-lab-block{fill:#ef4444}
+.uvw-viz .uvw-lab-block,.uvw-viz .uvw-lab-low{fill:#ef4444}
 .uvw-viz .uvw-dot{stroke:var(--paper,#fff);stroke-width:2.5;pointer-events:none}
 .uvw-viz .uvw-xlab,.uvw-viz .uvw-ylab{fill:var(--muted,#6b7280);font-size:13px}
 .uvw-viz .uvw-controls{margin-top:10px}
 .uvw-viz .uvw-controls label{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted,#6b7280);margin-top:8px}
-.uvw-viz .uvw-tau{flex:1;accent-color:#6366f1}
+.uvw-viz .uvw-tau,.uvw-viz .uvw-lo{flex:1;accent-color:#6366f1}
 .uvw-viz .uvw-cmax{flex:1;accent-color:#ef4444}
 .uvw-viz .uvw-readout{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;font-size:14px;color:var(--muted,#6b7280)}
 .uvw-viz .uvw-chip b,.uvw-viz .uvw-verdict b{font-variant-numeric:tabular-nums}
@@ -126,6 +132,7 @@ $$a(p,c)=\textsf{block}\iff p < \tau_{\text{lo}}\ \vee\ c > c_{\max}.$$
  if(key){var imgs=document.querySelectorAll('img[src*="'+key+'"]');for(var i=0;i<imgs.length;i++){var p=imgs[i].closest('p')||imgs[i];p.style.display='none';}}
  live.hidden=false;
  var X0=70,X1=610,Y0=330,Y1=45;
+ var lo=root.querySelector('.uvw-lo'),rLow=root.querySelector('.uvw-r-low'),lLo=root.querySelector('.uvw-line-lo'),labL=root.querySelector('.uvw-lab-low');
  var tau=root.querySelector('.uvw-tau'),cmax=root.querySelector('.uvw-cmax');
  var rAllow=root.querySelector('.uvw-r-allow'),rAsk=root.querySelector('.uvw-r-ask'),rBlock=root.querySelector('.uvw-r-block');
  var lTau=root.querySelector('.uvw-line-tau'),lCmax=root.querySelector('.uvw-line-cmax');
@@ -137,25 +144,29 @@ $$a(p,c)=\textsf{block}\iff p < \tau_{\text{lo}}\ \vee\ c > c_{\max}.$$
  var NAME={allow:'允许',ask:'询问',block:'阻止'};
  function sx(t){return X0+(X1-X0)*t;}
  function sy(v){return Y0+(Y1-Y0)*v;}
- function verdict(p,c,th,cm){if(c>cm)return 'block';if(p<th)return 'ask';return 'allow';}
+ function verdict(p,c,tl,th,cm){if(c>cm||p<tl)return 'block';if(p<th)return 'ask';return 'allow';}
  function upd(){
-  var th=(+tau.value)/100,cm=(+cmax.value)/100;
-  var yc=sy(cm),xt=sx(th);
+  var th=(+tau.value)/100,tl=(+lo.value)/100,cm=(+cmax.value)/100;
+  var yc=sy(cm),xt=sx(th),xl=sx(tl);
   rBlock.setAttribute('y',Y1);rBlock.setAttribute('height',Math.max(0,yc-Y1));
-  rAsk.setAttribute('x',X0);rAsk.setAttribute('y',yc);rAsk.setAttribute('width',Math.max(0,xt-X0));rAsk.setAttribute('height',Math.max(0,Y0-yc));
+  rLow.setAttribute('x',X0);rLow.setAttribute('y',yc);rLow.setAttribute('width',Math.max(0,xl-X0));rLow.setAttribute('height',Math.max(0,Y0-yc));
+  rAsk.setAttribute('x',xl);rAsk.setAttribute('y',yc);rAsk.setAttribute('width',Math.max(0,xt-xl));rAsk.setAttribute('height',Math.max(0,Y0-yc));
   rAllow.setAttribute('x',xt);rAllow.setAttribute('y',yc);rAllow.setAttribute('width',Math.max(0,X1-xt));rAllow.setAttribute('height',Math.max(0,Y0-yc));
   lTau.setAttribute('x1',xt);lTau.setAttribute('x2',xt);lTau.setAttribute('y1',yc);lTau.setAttribute('y2',Y0);
+  lLo.setAttribute('x1',xl);lLo.setAttribute('x2',xl);lLo.setAttribute('y1',yc);lLo.setAttribute('y2',Y0);
   lCmax.setAttribute('y1',yc);lCmax.setAttribute('y2',yc);
   labB.setAttribute('x',(X0+X1)/2);labB.setAttribute('y',(Y1+yc)/2+5);labB.style.opacity=(yc-Y1>26)?1:0;
-  labK.setAttribute('x',(X0+xt)/2);labK.setAttribute('y',(yc+Y0)/2+5);labK.style.opacity=(xt-X0>36&&Y0-yc>26)?1:0;
+  labL.setAttribute('x',(X0+xl)/2);labL.setAttribute('y',(yc+Y0)/2+5);labL.style.opacity=(xl-X0>36&&Y0-yc>26)?1:0;
+  labK.setAttribute('x',(xl+xt)/2);labK.setAttribute('y',(yc+Y0)/2+5);labK.style.opacity=(xt-xl>36&&Y0-yc>26)?1:0;
   labA.setAttribute('x',(xt+X1)/2);labA.setAttribute('y',(yc+Y0)/2+5);labA.style.opacity=(X1-xt>36&&Y0-yc>26)?1:0;
-  var v=verdict(pt.x,pt.c,th,cm);
+  var v=verdict(pt.x,pt.c,tl,th,cm);
   dot.setAttribute('cx',sx(pt.x));dot.setAttribute('cy',sy(pt.c));dot.setAttribute('fill',COL[v]);
   vp.textContent=pt.x.toFixed(2);vc.textContent=pt.c.toFixed(2);
   vv.textContent=NAME[v];vv.style.color=COL[v];
-  if(v==='block')note.textContent='潜在危害超过上限 c_max，落在阻止区。无论置信度多高，这一步都不予放行。';
-  else if(v==='ask')note.textContent='危害低于上限，但置信度未达到 τ_hi，落在询问区。系统应先暂停，征得人的确认再执行。';
-  else note.textContent='置信度足够高、危害足够低，落在允许区。可以自动执行，无须打扰人。';
+  if(pt.c>cm)note.innerHTML='潜在危害超过上限 c<sub>max</sub>，落在阻止区。无论信心多高，这一步都不予放行。';
+  else if(v==='block')note.innerHTML='危害低于上限，但信心不到 τ<sub>lo</sub>，落在阻止区。系统自己也没有把握的事，不去打扰人，直接不做。';
+  else if(v==='ask')note.innerHTML='危害低于上限，信心在 τ<sub>lo</sub> 与 τ<sub>hi</sub> 之间，落在询问区。系统应先暂停，征得人的确认再执行。';
+  else note.innerHTML='信心足够高、危害足够低，落在允许区。可以自动执行，无须打扰人。';
  }
  function place(ev){
   var r=hit.getBoundingClientRect();
@@ -167,7 +178,9 @@ $$a(p,c)=\textsf{block}\iff p < \tau_{\text{lo}}\ \vee\ c > c_{\max}.$$
  hit.addEventListener('pointermove',function(ev){if(dragging)place(ev);});
  hit.addEventListener('pointerup',function(){dragging=false;});
  hit.addEventListener('pointercancel',function(){dragging=false;});
- tau.addEventListener('input',upd);cmax.addEventListener('input',upd);
+ tau.addEventListener('input',function(){if(+lo.value>+tau.value)lo.value=tau.value;upd();});
+ lo.addEventListener('input',function(){if(+tau.value<+lo.value)tau.value=lo.value;upd();});
+ cmax.addEventListener('input',upd);
  upd();
 })();
 </script>

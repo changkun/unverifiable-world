@@ -110,9 +110,9 @@ $$\arg\max_{a} P(a)\ \neq\ \arg\max_{a} G(a).$$
   var X0=70,X1=610,Y0=330,Y1=45;
   function sx(t){return X0+(X1-X0)*t;}
   function sy(v){return Y0+(Y1-Y0)*v;} // v in 0..1
-  // proxy keeps climbing (saturating); true goal tracks it early, peaks, then collapses as pressure grows
+  // proxy keeps climbing (saturating); true target tracks it early, peaks, then collapses as pressure grows
   function proxy(t){return 1-Math.exp(-2.6*t);}
-  function truth(t){var rise=1-Math.exp(-3.0*t);var decay=1/(1+Math.exp(18*(t-0.62)));return rise*decay;}
+  function truth(t){var rise=1-Math.exp(-2.6*t);var decay=1/(1+Math.exp(18*(t-0.62)));return rise*decay;}
   function build(fn){var d='';for(var i=0;i<=100;i++){var t=i/100;d+=(i?'L':'M')+sx(t).toFixed(1)+' '+sy(fn(t)).toFixed(1)+' ';}return d;}
   proxyPath.setAttribute('d',build(proxy));
   truePath.setAttribute('d',build(truth));
@@ -124,7 +124,7 @@ $$\arg\max_{a} P(a)\ \neq\ \arg\max_{a} G(a).$$
     cur.setAttribute('x1',sx(t));cur.setAttribute('x2',sx(t));
     vP.textContent=(pv*100).toFixed(0);vT.textContent=(tv*100).toFixed(0);
     var gap=(pv-tv)*100;vG.textContent=(gap>=0?'+':'')+gap.toFixed(0);
-    if(t<0.35)note.textContent='优化压力尚小时，代理指标与真实目标同步上升，代理指标是可靠的向导。';
+    if(t<0.47)note.textContent='优化压力尚小时，代理指标与真实目标同步上升，代理指标是可靠的向导。';
     else if(t<0.6)note.textContent='压力继续增大，代理指标仍在上升，真实目标却已到达顶点：此后的每一分优化，都在偏离真正追求的目标。';
     else note.textContent='代理指标愈加亮眼，真实目标却在坍塌。可测量的部分越好，真正追求的反而越糟，这就是 Goodhart 崩塌。';
   }

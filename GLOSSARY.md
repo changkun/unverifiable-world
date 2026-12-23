@@ -2,7 +2,7 @@
 
 中英对照。正文中术语首次出现时附英文原文，统一收入此表。落足点编码见 [`README.md`](README.md)。
 
-> 下分两部分：前几节按主题精选全书脊柱性术语，便于快速查阅；文末「全书术语对照」一节按英文字母汇总全书正文出现的全部核心术语（逐章提取、去重）。正文中术语首次出现处均已附英文原文。
+> 下分两部分：前几节按主题精选全书核心术语，便于快速查阅；文末「全书术语对照」一节按英文字母汇总全书正文出现的全部核心术语（逐章提取、去重）。正文中术语首次出现处均已附英文原文。
 
 ## 核心框架 Core framework
 
@@ -31,7 +31,7 @@
 | 证书 / 界 | certificate / bound | 在一个切片上压不确定性 |
 | 神谕入回路 | oracle in the loop | 引进你没有的验证能力 |
 | 最优筛查 | optimal screening | 最优分配信息预算 |
-| 限损 / 围栏 | containment / fencing | 缩小失败的爆炸半径 |
+| 限损 / 围栏 | containment / fencing | 限制失败波及的范围 |
 | 校准 / 概率接受 | calibration | 给残余风险定价 |
 | 留痕 / 可审计 | audit trail | 把检查从事前挪到事后（技术文献中 audit trail 多译「审计追踪」） |
 | 冗余 / 共识 | redundancy / consensus | 让失败去相关 |
@@ -92,7 +92,7 @@
 | 能力（权能） | capability | 访问权以不可伪造的令牌形式直接附着在引用上，持有令牌才能操作对象。 |
 | 证书 | certificate | 有界、局部、可机械复核的保证，证一个切片而非整体 |
 | 证书检查 | certificate checking | 不信任产出者、只独立核对其给出的证据。 |
-| 证书透明度 | certificate transparency | 不阻止证书错发，而让每张证书进入公开可验不可篡改的日志以便事后发现。 |
+| 证书透明度 | certificate transparency | 不阻止证书错发，而把每张证书记入公开的日志，日志只能追加、改动会被察觉，错发因此能在事后发现。 |
 | 眼镜蛇效应 | cobra effect | 针对指标设奖反而催生与目标相悖的策略性行为。 |
 | 共模故障 | common-mode failure | 多个冗余部件因共同原因一起失效。 |
 | 计算层 | computational level | 马尔三层次之一，刻画要解决什么问题、受什么约束，八种对策活在此层。 |
@@ -207,8 +207,8 @@
 | 委托代理 | principal-agent | 委托方雇人代为行动、却无法完全观察其努力的关系结构。 |
 | 委托代理问题 | principal-agent problem | 委托他人代为行动却无法完全监督时产生的利益偏离结构。 |
 | 最小权限 | principle of least privilege | 只给组件完成本职所必需的最小能力，其余一概不给，以缩小被攻破时的破坏。 |
-| 概率方法 | probabilistic method | 接受有界出错风险、以概率而非二值判决去行动或证明存在性 |
-| 概率素性 | probabilistic primality | 以1-ε的概率判定一个数为素数，而非给出确定判决。 |
+| 概率方法 | probabilistic method | 用概率论证某种对象存在的证明方法，结论本身没有出错的可能 |
+| 概率素性 | probabilistic primality | 用随机检验判断一个数是否为素数；检验把合数误判为素数的概率不超过 ε。 |
 | PAC 框架 | probably approximately correct (PAC) | 瓦利安特提出的可学习性框架，正文已为拉丁写法，故只入表不再标。 |
 | 程序验证 | program verification | 用形式化方法证明程序满足规约；其可信性与极限是本章核心议题。 |
 | 携带证明的代码 | proof-carrying code | 不受信代码自带一张可快速核验的安全性证明，宿主无需重新推导。 |

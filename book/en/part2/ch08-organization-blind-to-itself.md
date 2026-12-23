@@ -68,7 +68,7 @@ The figure below draws this process. It is a sketch, with no measured data behin
     </label>
     <div class="uvw-readout">
       <span class="uvw-chip uvw-chip-proxy">proxy metric <b class="uvw-v-proxy">–</b></span>
-      <span class="uvw-chip uvw-chip-true">true goal <b class="uvw-v-true">–</b></span>
+      <span class="uvw-chip uvw-chip-true">true target <b class="uvw-v-true">–</b></span>
       <span class="uvw-gap">gap <b class="uvw-v-gap">–</b></span>
     </div>
     <p class="uvw-note"></p>
@@ -110,9 +110,9 @@ The figure below draws this process. It is a sketch, with no measured data behin
   var X0=70,X1=610,Y0=330,Y1=45;
   function sx(t){return X0+(X1-X0)*t;}
   function sy(v){return Y0+(Y1-Y0)*v;} // v in 0..1
-  // proxy keeps climbing (saturating); true goal tracks it early, peaks, then collapses as pressure grows
+  // proxy keeps climbing (saturating); true target tracks it early, peaks, then collapses as pressure grows
   function proxy(t){return 1-Math.exp(-2.6*t);}
-  function truth(t){var rise=1-Math.exp(-3.0*t);var decay=1/(1+Math.exp(18*(t-0.62)));return rise*decay;}
+  function truth(t){var rise=1-Math.exp(-2.6*t);var decay=1/(1+Math.exp(18*(t-0.62)));return rise*decay;}
   function build(fn){var d='';for(var i=0;i<=100;i++){var t=i/100;d+=(i?'L':'M')+sx(t).toFixed(1)+' '+sy(fn(t)).toFixed(1)+' ';}return d;}
   proxyPath.setAttribute('d',build(proxy));
   truePath.setAttribute('d',build(truth));
@@ -124,9 +124,9 @@ The figure below draws this process. It is a sketch, with no measured data behin
     cur.setAttribute('x1',sx(t));cur.setAttribute('x2',sx(t));
     vP.textContent=(pv*100).toFixed(0);vT.textContent=(tv*100).toFixed(0);
     var gap=(pv-tv)*100;vG.textContent=(gap>=0?'+':'')+gap.toFixed(0);
-    if(t<0.35)note.textContent='While pressure stays low, the proxy and the true goal rise together, and the proxy is a faithful guide.';
-    else if(t<0.6)note.textContent='Push harder and the proxy still climbs while the true goal has peaked: from here on, every extra bit of optimization pulls away from what you actually want.';
-    else note.textContent='The proxy looks dazzling while the true goal caves in. The better your measurement reads, the worse the thing you really wanted gets. This is the Goodhart collapse.';
+    if(t<0.47)note.textContent='While pressure stays low, the proxy and the true target rise together, and the proxy is a faithful guide.';
+    else if(t<0.6)note.textContent='Push harder and the proxy still climbs while the true target has peaked: from here on, every extra bit of optimization pulls away from what you actually want.';
+    else note.textContent='The proxy looks dazzling while the true target caves in. The better your measurement reads, the worse the thing you really wanted gets. This is the Goodhart collapse.';
   }
   slider.addEventListener('input',upd);upd();
 })();

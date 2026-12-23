@@ -95,7 +95,8 @@ The figure below draws each layer of protection as a slab with holes in it, whic
   var correlate=root.querySelector('.uvw-correlate'),rand=root.querySelector('.uvw-rand');
   var TOP=52,BOT=332,LEFTX=26,RIGHTX=614,X0=150,X1=520,SW=34,R=26,VBH=380;
   var T={breach:'BREACH',contained:'CONTAINED',
-    nCorr:'The holes are all aligned to one height, so many layers collapse into a single layer and the attack runs straight through. This is common-mode failure.',
+    nCorr:'The holes are all aligned to one height, so many layers are worth no more than one, and the attack goes straight through. This is common-mode failure.',
+    nCorrHeld:'The holes are all aligned to one height, so many layers are worth no more than one. This shot missed the hole. One that finds it goes through every layer: move the attack height to see.',
     nBreach:'This shot happens to pass through the hole in every layer. Independent holes rarely line up this way, and another height is usually blocked.',
     nContained:'The attack hits solid material at some layer and is stopped. Independent holes rarely align, and this is exactly where defense in depth works.'};
   var fracs=[];
@@ -110,7 +111,7 @@ The figure below draws each layer of protection as a slab with holes in it, whic
     var corr=correlate.checked;
     while(gLayers.firstChild)gLayers.removeChild(gLayers.firstChild);
     var holes=[];
-    for(var i=0;i<n;i++){holes.push({x:cx(i,n),y:corr?ry:centerY(fracs[i])});}
+    for(var i=0;i<n;i++){holes.push({x:cx(i,n),y:centerY(corr?fracs[0]:fracs[i])});}
     var block=-1;
     for(var j=0;j<n;j++){if(Math.abs(ry-holes[j].y)>R){block=j;break;}}
     var breach=block<0;
@@ -137,7 +138,7 @@ The figure below draws each layer of protection as a slab with holes in it, whic
     verdict.setAttribute('class','uvw-verdict '+(breach?'uvw-breach':'uvw-safe'));
     vVerdict.textContent=breach?T.breach:T.contained;
     vVerdict.className='uvw-v-verdict '+(breach?'uvw-breach':'uvw-safe');
-    note.textContent=corr?T.nCorr:(breach?T.nBreach:T.nContained);
+    note.textContent=corr?(breach?T.nCorr:T.nCorrHeld):(breach?T.nBreach:T.nContained);
   }
   attack.addEventListener('input',render);
   nSlider.addEventListener('input',render);

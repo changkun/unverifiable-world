@@ -25,8 +25,8 @@ python3 scripts/figures/f07_proxy_2x2.py      # 或单独生成某一张
 | F6 | 第 11 章（兼第 7、8 章主题） | 代理替换的 2×2：忠实 × 更易 | `scripts/figures/f07_proxy_2x2.py` | `book/figures/f07-proxy-2x2.svg` |
 | F7 | 第 8 章（兼第 11 章主题） | Goodhart 崩塌：优化代理，真目标却脱钩 | `scripts/figures/f08_goodhart_curve.py` | `book/figures/f08-goodhart-curve.svg` |
 | F8 | 第 10 章 | 冗余的相关性地板 | `scripts/figures/f10_redundancy_floor.py` | `book/figures/f10-redundancy-floor.svg` |
-| F9 | 第 11 章 | 标定的可靠性图 | `scripts/figures/f11_calibration.py` | `book/figures/f11-calibration.svg` |
+| F9 | 第 11 章 | 校准的可靠性图 | `scripts/figures/f11_calibration.py` | `book/figures/f11-calibration.svg` |
 | F10 | 第 12 章 | 纵深防御与瑞士奶酪模型 | `scripts/figures/f12_defense_depth.py` | `book/figures/f12-defense-depth.svg` |
-| F11 | 第 13 章 | 八招映射到风险分解的不同部位 | `scripts/figures/f13_eight_levers.py` | `book/figures/f13-eight-levers.svg` |
+| F11 | 第 13 章 | 八种对策映射到风险分解的不同部位 | `scripts/figures/f13_eight_levers.py` | `book/figures/f13-eight-levers.svg` |
 
 > 说明：脚本文件名沿用各自所属章节的编号（如第 7 章的 `f07_`、第 13 章的 `f13_`），与上表「编号」列的呈现顺序不完全一致，以「生成脚本／输出文件」两列为准。
