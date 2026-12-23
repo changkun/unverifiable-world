@@ -16,10 +16,10 @@ const labels = {
     entry: "记录", mine: "现在的码", kept: "别人留的码",
   },
   en: {
-    e0: "2 March, 40 crates in", e1: "5 March, 12 crates out", e2: "9 March, 20 crates in", e3: "12 March, 8 crates out", e4: "15 March, 40 crates counted",
-    f1: "5 March, 2 crates out", f2: "9 March, 10 crates in", f3: "12 March, 18 crates out",
+    e0: "March 2, 40 crates in", e1: "March 5, 12 crates out", e2: "March 9, 20 crates in", e3: "March 12, 8 crates out", e4: "March 15, 40 crates counted",
+    f1: "March 5, 2 crates out", f2: "March 9, 10 crates in", f3: "March 12, 18 crates out",
     none: "Nothing was changed: every code agrees with the copy others keep.", hit: "Entry {n} was changed: from here on, {m} codes no longer agree.",
-    entry: "entry", mine: "code now", kept: "code others kept",
+    entry: "entry", mine: "code", kept: "others' copy",
   },
 };
 type P = { edit: number };
@@ -57,7 +57,7 @@ function render(st: State<P>, lang: Lang): string {
 
 export default defineFigure({
   name: "chain",
-  title: { en: "A record that shows when it was changed", zh: "改过就会显出来的记录" },
+  title: { en: "A record that shows whether it was changed", zh: "改过就会显出来的记录" },
   labels,
   params: {
     edit: {

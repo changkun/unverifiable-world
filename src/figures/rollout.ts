@@ -14,7 +14,7 @@ const labels = {
     head: "错误在第 {h} 小时被发现：一次放开损失 100 份，分步放开损失 {r} 份。", all: "一次放开", step: "分四步放开", x: "上线后的小时数", found: "发现", users: "用户",
   },
   en: {
-    head: "The fault is noticed after {h} hours: a release to everyone loses 100 units, a release in steps {r}.", all: "to everyone at once", step: "in four steps", x: "hours after the release", found: "noticed", users: "users",
+    head: "The fault is noticed after {h} hours: released to everyone, it costs 100 units; released in steps, it costs {r}.", all: "to everyone at once", step: "in four steps", x: "hours after the release", found: "noticed", users: "users",
   },
 };
 type P = { find: number };

@@ -10,7 +10,7 @@ import { R } from "./lib/roles.ts";
 const labels = {
   zh: { a: "A 车", b: "B 车", c: "C 车", ra: "15 至 35 倍", rb: "5 至 20 倍", rc: "大体达标，只在乡间坡路上约 10 倍", std: "标准", x: "公路上的排放是标准的多少倍",
     describe: "公路上的氮氧化物排放：A 车是标准的 15 至 35 倍，B 车 5 至 20 倍，C 车大体达标，只在乡间坡路上约 10 倍。" },
-  en: { a: "Car A", b: "Car B", c: "Car C", ra: "15 to 35 times", rb: "5 to 20 times", rc: "within the standard, except about 10 times on rural hills", std: "standard", x: "emissions on the road, as multiples of the standard",
+  en: { a: "Car A", b: "Car B", c: "Car C", ra: "15 to 35 times", rb: "5 to 20 times", rc: "met it; about 10 times on rural hills", std: "standard", x: "emissions on the road, as multiples of the standard",
     describe: "Nitrogen oxides on the road: car A emitted 15 to 35 times the standard, car B 5 to 20 times, and car C met it except on rural hills, where it reached about 10 times." },
 };
 type P = Record<string, never>;

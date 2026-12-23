@@ -11,22 +11,25 @@ import { unravel } from "../sim/chance.ts";
 
 const labels = {
   zh: {
-    start: "一百辆车都在卖，买家分不出好坏，只肯按平均水平出价：{p} 万元。", left: "第 {t} 轮：值得更多的车主走了，还剩 {n} 辆。买家重新出价：{p} 万元。",
+    start: "一百辆车都在卖，买家分不出好坏，只肯按平均水平出价：{p}。", left: "第 {t} 轮：值得更多的车主走了，还剩 {n} 辆。买家重新出价：{p}。",
     x: "车在车主眼里值多少（万元）", gone: "已退出", here: "还在卖", offer: "出价",
   },
   en: {
     start: "A hundred cars are for sale. Buyers cannot tell them apart and offer what the average car is worth to them: {p}.", left: "Round {t}: owners of better cars have left and {n} cars remain. The new offer is {p}.",
-    x: "what the car is worth to its owner (10,000 yuan)", gone: "withdrawn", here: "for sale", offer: "offer",
+    x: "what the car is worth to its owner, in thousands of dollars", gone: "withdrawn", here: "for sale", offer: "offer",
   },
 };
 type P = { round: number };
 const OFFERS = unravel(10, 1.5, 9);
-const money = (v: number) => v.toFixed(1);
+// The Chinese figure counts in units of ten thousand yuan, the English one in dollars; both
+// run over the same hundred cars.
+const money = (v: number, lang: Lang) => (lang === "zh" ? `${v.toFixed(1)} 万元` : `$${(Math.round(v * 10) * 1000).toLocaleString("en-US")}`);
+const tick = (v: number, lang: Lang) => (lang === "zh" ? v : v * 10);
 const limit = (k: number) => (k === 0 ? 10 : OFFERS[k - 1]);
 const CARS = Array.from({ length: 100 }, (_, i) => (i + 0.5) / 10);
 const sentence = (p: P, lang: Lang) => {
   const k = p.round, n = CARS.filter((v) => v <= limit(k)).length;
-  return (k === 0 ? labels[lang].start : labels[lang].left).replace("{t}", String(k)).replace("{n}", String(n)).replace("{p}", money(OFFERS[k]));
+  return (k === 0 ? labels[lang].start : labels[lang].left).replace("{t}", String(k)).replace("{n}", String(n)).replace("{p}", money(OFFERS[k], lang));
 };
 
 function render(st: State<P>, lang: Lang): string {
@@ -43,8 +46,8 @@ function render(st: State<P>, lang: Lang): string {
   const p = OFFERS[k];
   out.push(el("line", { x1: x(p), x2: x(p), y1: base - 102, y2: base + 5, stroke: R.mark, "stroke-width": 1.8, "stroke-dasharray": "5 4" }));
   const side = x(p) > W * 0.6 ? -7 : 7;
-  out.push(text(x(p) + side, base - 93, `${L.offer} ${money(p)}`, { "font-size": TYPE.label, "text-anchor": side < 0 ? "end" : "start", fill: R.mark, class: "fig-t-strong fig-t-halo" }));
-  for (const t of [0, 2, 4, 6, 8, 10]) out.push(text(x(t), base + 19, t, { "text-anchor": t === 0 ? "start" : t === 10 ? "end" : "middle", "font-size": TYPE.small, class: "fig-t-muted fig-t-num" }));
+  out.push(text(x(p) + side, base - 93, `${L.offer} ${money(p, lang)}`, { "font-size": TYPE.label, "text-anchor": side < 0 ? "end" : "start", fill: R.mark, class: "fig-t-strong fig-t-halo" }));
+  for (const t of [0, 2, 4, 6, 8, 10]) out.push(text(x(t), base + 19, tick(t, lang), { "text-anchor": t === 0 ? "start" : t === 10 ? "end" : "middle", "font-size": TYPE.small, class: "fig-t-muted fig-t-num" }));
   out.push(text(W / 2, base + 37, L.x, { "text-anchor": "middle", "font-size": TYPE.body, fill: C.ink2 }));
   return svg(W, base + 46, sentence(st.p, lang), ...out);
 }

@@ -42,7 +42,7 @@ function render(st: State<P>, lang: Lang): string {
   out.push(path(A1, ya, { stroke: R.measure }), path(A2, ya, { stroke: R.measure }), ...dot([...A1, ...A2], ya, R.measure));
   out.push(text(x(1998) + 2, ya(3.2) + 18, "3.2", { "font-size": TYPE.body, fill: C.ink, class: "fig-t-num" }));
   out.push(text(x(2013) + 8, ya(6.16) + 5, "6.2", { "font-size": TYPE.body, fill: C.ink, class: "fig-t-num" }));
-  out.push(text(x(2009), ya(5.7) + 24, L.merge, { "font-size": TYPE.small, fill: C.ink2, class: "fig-t-halo", "text-anchor": W < 480 ? "middle" : "start" }));
+  out.push(text(x(2009), ya(5.7) + (W < 480 ? 40 : 24), L.merge, { "font-size": TYPE.small, fill: C.ink2, class: "fig-t-halo", "text-anchor": W < 480 ? "middle" : "start" }));
   const yb = panel(192, 92, 70, 100, [70, 80, 90, 100], "%", L.b);
   out.push(path(B, yb, { stroke: R.aim, "stroke-dasharray": "2 5", "stroke-linecap": "round" }), ...dot(B, yb, R.aim));
   out.push(text(x(2005), yb(90) - 9, L.mid, { "text-anchor": "middle", "font-size": TYPE.body, fill: C.ink, class: "fig-t-halo" }));

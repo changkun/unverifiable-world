@@ -23,13 +23,13 @@ const labels = {
   en: {
     g0: "stated", g1: "past", g2: "obtainable", g3: "visible", g4: "affordable", g5: "honest",
     q0: "Is this a good car?", w0: "What good means is not settled: economy, safety, resale value or comfort.",
-    q1: "Will the gearbox fail next year?", w1: "Next year has not come, and nothing here can prove it.",
+    q1: "Will the transmission fail next year?", w1: "Next year has not come, and nothing here can prove it.",
     q2: "Is there nothing wrong with it?", w2: "The places where something could be wrong cannot all be listed.",
     q3: "Was it ever flooded?", w3: "The seller knows, the buyer does not, and the seller has not said.",
     q4: "How worn is the inside of the engine?", w4: "It can be measured once the engine is apart, at more than the car costs.",
     q5: "Has it really done only 90,000 km?", w5: "The odometer is in plain sight, but it may have been turned back.",
-    q6: "Does the frame number match the papers?", w6: "All six conditions hold: compare two numbers, and anyone gets the same answer.",
-    stop: "Stopped at “{g}”", pass: "Can be verified", evidence: "evidence",
+    q6: "Does the vehicle number match the papers?", w6: "All six conditions hold: compare two numbers, and anyone gets the same answer.",
+    stop: 'Stopped at "{g}"', pass: "Can be verified", evidence: "evidence",
   },
 };
 type P = { q: number };
