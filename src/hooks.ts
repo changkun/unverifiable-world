@@ -1,8 +1,8 @@
 // Where bookkit's build calls into this book (book.config.ts lists these hooks): the
-// head tags of pages without a synopsis, the author's name in the English footer, and
-// line breaks.
+// head tags of pages without a synopsis, the author's name in the English footer, the
+// references of the English edition, line breaks, and the addresses of the first edition.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { BuildCtx, EditionRender, Hooks } from "bookkit/config.ts";
 
@@ -169,6 +169,22 @@ export function frameInContents(): Hooks {
   };
 }
 
+// The references name some authors and places of publication in Chinese. refs/en.bib holds
+// those entries again as an English reader needs them, each under its key with "-en" added,
+// and the English edition cites that entry in place of the original.
+export function englishRefs(file = "refs/en.bib"): Hooks {
+  const keys = new Set(existsSync(file) ? [...readFileSync(file, "utf8").matchAll(/^@\w+\{(.+)-en,$/gm)].map((m) => m[1]) : []);
+  return {
+    source(src, _page, lang) {
+      return lang !== "en" ? src : src.replace(/(?<![\w@])@([A-Za-z0-9_][\w:.+-]*\w)/g, (m, k: string) => (keys.has(k) ? `@${k}-en` : m));
+    },
+    // The list shortens a long line of authors as "A, and B, et al."; English has no "and" there.
+    html(html, _page, ed) {
+      return ed.lang !== "en" ? html : html.replace(/, and ([^<>,]+, (?:[^<>,\s]{1,3}\.[\s\u00a0-]*)+), et al\./g, ", $1, et al.");
+    },
+  };
+}
+
 // A work whose entry in refs/ carries `about` (Chinese) or `about-en` gets that paragraph
 // under it in the chapter's reference list: what the work shows and why the book uses it.
 export function refNotes(): Hooks {
@@ -177,7 +193,9 @@ export function refNotes(): Hooks {
     html(html, page, ed) {
       if (page.kind !== "chapter" && page.kind !== "appendix" && page.kind !== "front") return html;
       return html.replace(/<li id="ref-([^"]+)">([\s\S]*?)<\/li>/g, (m, key: string, body: string) => {
-        const note = ed.bib.get(key)?.fields[ed.lang === "zh" ? "about" : "about-en"];
+        // The English form of an entry (englishRefs) keeps its note in the original entry.
+        const entry = ed.lang === "zh" ? ed.bib.get(key) : ed.bib.get(key.replace(/-en$/, ""));
+        const note = entry?.fields[ed.lang === "zh" ? "about" : "about-en"];
         return note ? `<li id="ref-${key}">${body}<p class="ref-about">${esc(note)}</p></li>` : m;
       });
     },

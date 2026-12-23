@@ -5,7 +5,7 @@
 #   make test      the type check and the tests of the figures' arithmetic
 #   make check     build from the last commit, then load every page in a browser
 #   make deploy    strict build from the last commit, check, publish
-#   make og        draw the link-preview image again after a change of cover or title
+#   make og        draw the link-preview images again after a change of cover or title
 # A published build reads the last commit, never the working tree.
 
 HOST ?= changkunde
@@ -29,6 +29,7 @@ test: node_modules
 
 og: node_modules
 	$(BOOKKIT) og-image zh
+	$(BOOKKIT) og-image en
 
 snapshot: node_modules
 	rm -rf $(SNAPSHOT) && mkdir -p $(SNAPSHOT)
@@ -40,7 +41,7 @@ site: snapshot
 
 check: test site
 	$(BOOKKIT) shots --all
-	$(BOOKKIT) sweep zh/index.html zh/judging/07-sampling.html --base $(BASE)
+	$(BOOKKIT) sweep zh/index.html zh/judging/07-sampling.html en/index.html en/judging/07-sampling.html --base $(BASE)
 	$(BOOKKIT) bounce zh/judging/07-sampling.html --base $(BASE)
 	node tools/lastline.ts
 	python3 tools/check_text.py _site
