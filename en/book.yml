@@ -1,0 +1,52 @@
+# The English edition: the same pages at the same paths as the Chinese original.
+title: An Unverifiable World
+subtitle: Judging and Acting Without Proof
+author: Changkun Ou
+repo: https://github.com/changkun/unverifiable-world
+url: https://changkun.de/unverifiable-world/en/
+front:
+  - index.md
+  - preface.md
+parts:
+  - id: evidence
+    title: "Verification and evidence"
+    intro: evidence/index.md
+    chapters:
+      - evidence/01-verified.md
+      - evidence/02-missing.md
+  - id: rewording
+    title: "Changing the question"
+    intro: rewording/index.md
+    chapters:
+      - rewording/03-partial.md
+      - rewording/04-equivalent.md
+      - rewording/05-measures.md
+      - rewording/06-checkable.md
+  - id: judging
+    title: "Judging from partial evidence"
+    intro: judging/index.md
+    chapters:
+      - judging/07-sampling.md
+      - judging/08-others.md
+      - judging/09-trust.md
+      - judging/10-probability.md
+  - id: errors
+    title: "Preparing for error"
+    intro: errors/index.md
+    chapters:
+      - errors/11-loss.md
+      - errors/12-records.md
+  - id: together
+    title: "Using the methods together"
+    intro: together/index.md
+    chapters:
+      - together/13-science.md
+      - together/14-learned.md
+      - together/15-writing.md
+      - together/16-doubts.md
+      - together/17-deciding.md
+appendices:
+  - evidence/a-limits.md
+  - judging/b-many.md
+back:
+  - changelog.md
