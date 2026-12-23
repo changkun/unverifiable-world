@@ -18,11 +18,11 @@ def build(lang="zh"):
     def t(zh, eng):
         return eng if en else zh
 
-    W, H = 900, 540
+    W, H = 900, 460
     if en:
         W, H = 1180, 540
     s = SVG(W, H)
-    s.text(W / 2, 34, t("八种对策，八处杠杆：作用于风险分解的不同部位",
+    s.text(W / 2, 34, t("八种对策，八根杠杆：作用于风险分解的不同部位",
                         "Eight moves, eight levers: acting on different parts of the risk decomposition"),
            size=21, weight="bold")
     s.text(W / 2, 66, t("风险 ≈ P(失败) × 代价(失败)　〔在信息预算 B 之下〕",
@@ -40,11 +40,11 @@ def build(lang="zh"):
         card(40, y1, 470, h1, "作用于 P(失败)", [
             "证书与界：在能查的切片上压低",
             "神谕入回路：借来你没有的验证能力",
-            "冗余共识：让多个判断的失败去相关",
-            "校准：把 P(失败) 变成已知、可定价",
+            "冗余共识：让几个判断不会一起出错",
+            "校准：使 P(失败) 成为已知的数",
         ], 0, 0)
         card(530, y1, 150, h1, "作用于 代价(失败)", [
-            "限损围栏", "缩小失败的", "爆炸半径",
+            "限损围栏", "事先限制失败", "波及的范围",
         ], 3, 3)
         card(700, y1, 160, h1, "作用于 信息预算 B", [
             "最优筛查", "把查验最优地", "分配出去",
@@ -63,13 +63,13 @@ def build(lang="zh"):
         card(40, y1, 560, h1, "acts on Pr(fail)", [
             "certificate / bound", "  press it near zero on one checkable slice",
             "oracle in the loop", "  borrow a verifying power you lack",
-            "redundancy / consensus", "  make several judgments' failures decorrelate",
-            "calibration", "  make Pr(fail) known and priceable",
+            "redundancy / consensus", "  keep several judgments from failing together",
+            "calibration", "  make Pr(fail) a known number",
         ], 0, 0, hsize=16, lsize=14, lh=1.55)
         # Card 2: acts on Cost(fail)
         card(620, y1, 270, h1, "acts on Cost(fail)", [
             "containment /", "fencing", "",
-            "shrink the blast", "radius of failure",
+            "limit how far", "a failure spreads",
         ], 3, 3, hsize=16, lsize=14, lh=1.7)
         # Card 3: acts on the information budget B
         card(910, y1, 230, h1, "acts on the budget B", [
@@ -77,7 +77,7 @@ def build(lang="zh"):
             "allocate the", "information budget", "where it pays most",
         ], 2, 2, hsize=16, lsize=14, lh=1.7)
 
-        y2, h2 = y1 + h1 + 28, 100
+        y2, h2 = y1 + h1 + 28, 116
         card(40, y2, 560, h2, "rewrites the definition of “failure”", [
             "proxy substitution: swap the target", "you measure and optimize",
         ], 4, 4, hsize=16, lsize=14, lh=1.55)

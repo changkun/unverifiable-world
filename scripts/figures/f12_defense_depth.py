@@ -34,7 +34,7 @@ def build(lang="zh"):
     xs = [90, 260, 430, 600]
     if en:
         sw = 150
-        xs = [60, 270, 480, 690]
+        xs = [84, 278, 472, 666]
     labels = [
         t("最小权限", "least privilege"),
         t("沙箱隔离", "sandbox isolation"),
@@ -60,13 +60,13 @@ def build(lang="zh"):
             s.circle(x + sw / 2, hy, 17, fill=BG, stroke=CHEESE_S, sw=1.2)
 
     # 贯穿的危险轨迹（红箭头穿过对齐的洞）
-    s.arrow(40, align_y, W - 30, align_y, stroke=STROKES[3], sw=2.6)
-    s.text(40, align_y - 16, t("危险", "hazard"), size=13, fill=STROKES[3], weight="bold", anchor="start")
-    s.text(W - 30, align_y - 16, t("事故", "accident"), size=13, fill=STROKES[3], weight="bold", anchor="end")
+    s.arrow(t(40, 14), align_y, W - t(30, 14), align_y, stroke=STROKES[3], sw=2.6)
+    s.text(t(40, 14), align_y - 16, t("危险", "hazard"), size=13, fill=STROKES[3], weight="bold", anchor="start")
+    s.text(W - t(30, 14), align_y - 16, t("事故", "accident"), size=13, fill=STROKES[3], weight="bold", anchor="end")
 
     s.text(W / 2, H - 16,
-           t("层层独立时漏洞难对齐；共模故障让多层一齐失守（如主备电源同遭水淹）",
-             "Independent layers rarely align; a common-mode failure drowns many at once (e.g. main and backup power flooded together)"),
+           t("层层独立时漏洞难对齐；共模故障让多层一齐失守（如多台备用发电机同遭水淹）",
+             "Independent layers rarely align; a common-mode failure drowns many at once (e.g. several backup generators flooded together)"),
            size=12.5, fill=MUTED, italic=True)
 
     out_path = os.path.abspath(OUT)

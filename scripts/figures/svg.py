@@ -5,6 +5,7 @@
 输出 SVG 可在 GitHub 原生渲染，中文由查看器字体显示，无需嵌入字体，
 脚本可重新编译，便于修订与版本管理。
 """
+import re
 from xml.sax.saxutils import escape
 
 # 统一字体栈：尽量命中各平台的无衬线中文字体
@@ -18,6 +19,14 @@ MUTED = "#6b7280"
 LINE = "#9ca3af"
 FILLS = ["#eef2ff", "#ecfdf5", "#fef3c7", "#fee2e2", "#f3e8ff", "#e0f2fe"]
 STROKES = ["#6366f1", "#10b981", "#d97706", "#ef4444", "#a855f7", "#0ea5e9"]
+
+
+def _sub(s, size):
+    """把 x_{y} 写成下标。"""
+    drop = round(size * 0.24, 1)
+    return re.sub(r"_\{(.+?)\}(.?)", lambda m: (
+        f'<tspan dy="{drop}" font-size="{round(size * 0.72, 1)}">{m.group(1)}</tspan>'
+        + (f'<tspan dy="-{drop}">{m.group(2)}</tspan>' if m.group(2) else "")), s)
 
 
 class SVG:
@@ -60,7 +69,7 @@ class SVG:
         self.parts.append(
             f'<text x="{x:.1f}" y="{y:.1f}" font-family="{FONT}" font-size="{size}" '
             f'font-weight="{weight}" font-style="{st}" fill="{fill}" '
-            f'text-anchor="{anchor}" dominant-baseline="middle">{escape(s)}</text>'
+            f'text-anchor="{anchor}" dominant-baseline="middle">{_sub(escape(s), size)}</text>'
         )
 
     def textbox(self, x, y, lines, size=14, fill=INK, lh=1.45, anchor="middle"):

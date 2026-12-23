@@ -55,9 +55,10 @@ def build(lang="zh"):
             s.line(X(1), Y(rho), X(Nmax), Y(rho), stroke=col, sw=1, dash="4,4")
 
     # 标签
-    s.text(X(Nmax) - 4, Y(0.0) - 14, t("ρ=0：→ 0", "ρ=0: → 0"), size=12.5, fill=STROKES[1], anchor="end")
-    s.text(X(Nmax) - 4, Y(0.1) - 10, t("地板 0.1", "floor 0.1"), size=12, fill=STROKES[2], anchor="end")
-    s.text(X(Nmax) - 4, Y(0.3) - 10, t("地板 0.3", "floor 0.3"), size=12, fill=STROKES[3], anchor="end")
+    for rho, col, _ in rhos:
+        s.text(px + pw + 8, Y(rho + (1 - rho) / Nmax), f"ρ = {rho:g}", size=12.5, fill=col, anchor="start")
+    for rho, col, _ in rhos[1:]:
+        s.text(X(Nmax) - 4, Y(rho) + 11, t(f"地板 {rho:g}", f"floor {rho:g}"), size=12, fill=col, anchor="end")
 
     s.text(px + pw / 2, py + ph + 34, t("判断者数目 N  →", "number of judges N  →"), size=14, fill=INK, weight="bold")
     s.parts.append(

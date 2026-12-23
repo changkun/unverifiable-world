@@ -48,12 +48,12 @@ def build(lang="zh"):
     # 脱钩点（真目标峰值 t=0.5）
     tpk = 0.5
     s.line(X(tpk), py, X(tpk), py + ph, stroke=MUTED, sw=1.2, dash="5,4")
-    s.text(X(tpk), py - 6, t("脱钩点", "Decoupling point"), size=12.5, fill=MUTED)
+    s.text(X(tpk) + t(30, 58), py + ph - 12, t("脱钩点", "Decoupling point"), size=12.5, fill=MUTED)
 
     # 曲线标签
-    s.text(X(0.86), Y((0.86) ** 0.6) - 16, t("代理指标", "Proxy metric"),
+    s.text(X(0.80), Y(0.80 ** 0.6) - 26, t("代理指标", "Proxy metric"),
            size=14, weight="bold", fill=STROKES[3])
-    s.text(X(0.84), Y(4.0 * 0.84 * (1 - 0.84)) + 20, t("真目标", "True target"),
+    s.text(X(0.96), Y(4.0 * 0.84 * 0.16), t("真实目标", "True target"),
            size=14, weight="bold", fill=STROKES[1])
 
     # 轴标题

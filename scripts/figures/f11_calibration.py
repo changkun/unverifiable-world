@@ -44,7 +44,7 @@ def build(lang="zh"):
 
     # 完美校准对角线
     s.line(X(0), Y(0), X(1), Y(1), stroke=STROKES[1], sw=2.4, dash="6,5")
-    cal_x, cal_y = (0.7, 0.78)
+    cal_x, cal_y = (0.6, 0.80)
     if en:
         cal_x, cal_y = (0.46, 0.86)  # 英文标签较长，上移并左移，避开红线
     s.text(X(cal_x), Y(cal_y), t("完美校准", "Perfectly calibrated"),
@@ -53,12 +53,12 @@ def build(lang="zh"):
     # 过度自信曲线：observed = 0.5 + (pred-0.5)*0.55（向 0.5 收缩）
     pts = [(X(p / 100), Y(0.5 + (p / 100 - 0.5) * 0.55)) for p in range(0, 101)]
     s.polyline(pts, stroke=STROKES[3], sw=2.6)
-    s.text(X(0.74), Y(0.5 + 0.24 * 0.55) + 18, t("过度自信", "Overconfident"),
+    s.text(X(0.84), Y(0.58), t("过度自信", "Overconfident"),
            size=t(13, 12.5), fill=STROKES[3], weight="bold")
 
     # 标注：高把握处实际偏低
     s.circle(X(0.9), Y(0.5 + 0.4 * 0.55), 4, fill=STROKES[3])
-    s.text(X(0.88), Y(0.5 + 0.4 * 0.55) + 18,
+    s.text(X(0.98), Y(0.50),
            t("报 0.9，实际约 0.72", "Says 0.9, actually about 0.72"),
            size=t(11.5, 11), fill=MUTED, anchor="end")
 

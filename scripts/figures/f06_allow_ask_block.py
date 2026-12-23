@@ -59,15 +59,15 @@ def build(lang="zh"):
 
     # 轴
     s.text(px + pw / 2, py + ph + 34, t("信心 p  →", "confidence  p  →"), size=14, fill=INK, weight="bold")
-    s.text(x_lo, py + ph + 18, t("τlo", "τlo"), size=12, fill=MUTED)
-    s.text(x_hi, py + ph + 18, t("τhi", "τhi"), size=12, fill=MUTED)
+    s.text(x_lo, py + ph + 18, "τ_{lo}", size=12, fill=MUTED)
+    s.text(x_hi, py + ph + 18, "τ_{hi}", size=12, fill=MUTED)
     # 纵轴标题（旋转）
     from svg import FONT
     s.parts.append(
-        f'<text x="{px-26}" y="{py+ph/2}" font-family="{FONT}" font-size="14" '
+        f'<text x="{px-58}" y="{py+ph/2}" font-family="{FONT}" font-size="14" '
         f'font-weight="bold" fill="{INK}" text-anchor="middle" '
-        f'transform="rotate(-90 {px-26} {py+ph/2})">{t("潜在危害 c  →", "potential harm  c  →")}</text>')
-    s.text(px - 10, y_cmax, t("cmax", "cmax"), size=12, fill=MUTED, anchor="end")
+        f'transform="rotate(-90 {px-58} {py+ph/2})">{t("潜在危害 c  →", "potential harm  c  →")}</text>')
+    s.text(px - 10, y_cmax, "c_{max}", size=12, fill=MUTED, anchor="end")
 
     out_path = os.path.abspath(OUT)
     if en:
