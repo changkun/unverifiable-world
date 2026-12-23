@@ -472,6 +472,10 @@ CSS = NOISE_CSS + CHART_VARS + CHART_RULES + r"""
 .rt-back{margin:10px 0 0;font-size:13.5px;color:var(--text-muted)}
 .rt-back a{color:var(--text-muted);text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:.2em}
 .rt-back a:hover{color:var(--text)}
+.rt-updated{margin:14px 0 0;font-size:13.5px}
+.rt-updated a{display:inline-block;padding:4px 12px;border:1px solid var(--border-strong);border-radius:8px;color:var(--text-muted);text-decoration:none}
+.rt-updated a:hover{color:var(--text)}
+.rt-updated span{color:var(--text);margin-right:.4em}
 .rt-foot{margin-top:20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-size:13px;color:var(--text-muted)}
 .rt-foot .downloads,.rt-foot .share{margin:0;justify-content:flex-start}
 .rt-foot .lic{margin:0}

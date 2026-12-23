@@ -50,6 +50,7 @@ class Lang:
     subtitle: str
     author: str
     blurb: str
+    changelog: str
     labels: dict
 
 
@@ -63,8 +64,10 @@ ZH = Lang(
     subtitle="An Unverifiable World",
     author="欧长坤",
     blurb="当对错无从验证，有限的主体如何行动得当？",
+    changelog=os.path.join(ROOT, "book", "changelog.md"),
     labels={
         "toc": "目录",
+        "updated": "最近更新于 {date}",
         "menu": "目录",
         "start": "开始阅读",
         "author_line": "{author}　著",
@@ -99,8 +102,10 @@ EN = Lang(
     subtitle="How bounded actors act when no oracle can say they are right",
     author="Changkun Ou",
     blurb="How should bounded actors act when right and wrong cannot be verified?",
+    changelog=os.path.join(ROOT, "book", "en", "changelog.md"),
     labels={
         "toc": "Contents",
+        "updated": "last updated {date}",
         "menu": "Contents",
         "start": "Start reading",
         "author_line": "{author}",
@@ -296,7 +301,7 @@ button{font:inherit;color:inherit}
 .sidebar{width:clamp(260px,20vw,300px);flex:none;border-right:1px solid var(--border);padding:28px 20px;
  overflow-y:auto;overscroll-behavior:contain;background:var(--bg)}
 .sidebar .part{font-weight:500;margin:18px 0 6px;font-size:13px;color:var(--text-muted)}
-.sidebar ul{list-style:none;padding:0;margin:0}
+.sidebar ul{list-style:none;padding:0;margin:0}.sidebar ul.log{margin-top:18px}
 .sidebar li{margin:1px 0}
 .sidebar a{font-size:14px;line-height:1.5;color:var(--text-secondary);display:block;padding:4px 0}
 .sidebar a:hover{color:var(--text);text-decoration:none}
@@ -473,6 +478,34 @@ def parse_summary(summary):
     return entries, parts
 
 
+CHANGELOG = "changelog.html"
+
+
+def changelog_head(lang):
+    """更新记录的标题，以及最近一次更新的日期。各条以「## 日期」开头，最近的在前；
+    封面上的日期取自第一条。更新记录不在 SUMMARY 里，因此不进 PDF 与 EPUB。"""
+    text = open(lang.changelog, encoding="utf-8").read()
+    title = re.search(r"(?m)^# (.+)$", text).group(1).strip()
+    first = re.search(r"(?m)^## (.+)$", text).group(1)
+    date = re.match(r"\d{4} 年 \d{1,2} 月 \d{1,2} 日|[A-Z][a-z]+ \d{1,2}, \d{4}", first)
+    if not date:
+        raise ValueError(f"{lang.changelog}: 第一条更新要以日期开头，现在是「{first}」")
+    return title, date.group(0)
+
+
+def changelog_page(lang, entries, parts):
+    title, _ = changelog_head(lang)
+    prose, _, _ = render_md(lang, lang.changelog, title, CHANGELOG)
+    body = (
+        prose
+        + f'<div class="nav"><a data-turn href="index.html">← {html.escape(lang.labels["cover"])}</a>'
+        + f'<span class="spacer"></span><a data-turn href="toc.html">{html.escape(lang.labels["toc"])} →</a></div>'
+        + share_html(lang)
+    )
+    return page(lang, title, body, sidebar_html(lang, entries, parts, active=CHANGELOG), CHANGELOG,
+                active=CHANGELOG, cur_title=title, pos=title)
+
+
 def sidebar_html(lang, entries, parts, active=None):
     # 书名与目录已在顶栏，这里只列章节，与《贝叶斯优化》的侧栏相同。
     out = []
@@ -485,6 +518,9 @@ def sidebar_html(lang, entries, parts, active=None):
             cls = ' class="active"' if f == active else ""
             out.append(f'<li><a{cls} href="{f}">{html.escape(t)}</a></li>')
         out.append("</ul>")
+    title, _ = changelog_head(lang)
+    cls = ' class="active"' if active == CHANGELOG else ""
+    out.append(f'<ul class="log"><li><a{cls} href="{CHANGELOG}">{html.escape(title)}</a></li></ul>')
     return "\n".join(out)
 
 
@@ -749,6 +785,7 @@ def cover_body(lang, entries, parts):
         links = '<span aria-hidden="true"> · </span>'.join(
             f'<a data-turn href="{f}">{e(short(t))}</a>' for t, f in back)
         back_html = f'<p class="rt-back">{links}</p>'
+    log_title, log_date = changelog_head(lang)
     return f"""
 <main class="spread">
   <div class="verso">{art}</div>
@@ -765,6 +802,7 @@ def cover_body(lang, entries, parts):
     </div>
     <ol class="rt-parts" aria-label="{e(lang.labels["toc"])}">{"".join(items)}</ol>
     {back_html}
+    <p class="rt-updated"><a data-turn href="{CHANGELOG}"><span>{e(log_title)}</span> {e(lang.labels["updated"].format(date=log_date))}</a></p>
     <div class="rt-foot">
       {download_html(lang)}
       {share_html(lang)}
@@ -819,6 +857,8 @@ def toc_page(lang, entries, parts, sidebar):
             t, f, _ = entries[i]
             out.append(f'<li><a data-turn href="{f}">{html.escape(t)}</a></li>')
         out.append("</ul>")
+    title, _ = changelog_head(lang)
+    out.append(f'<ul class="log"><li><a data-turn href="{CHANGELOG}">{html.escape(title)}</a></li></ul>')
     out.append(share_html(lang))
     nextp = (entries[0][0], entries[0][1]) if entries else None
     return page(
@@ -936,6 +976,7 @@ def build_lang(lang):
     open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8").write(cover_page(lang, entries, parts))
     sidebar = sidebar_html(lang, entries, parts)
     open(os.path.join(out_dir, "toc.html"), "w", encoding="utf-8").write(toc_page(lang, entries, parts, sidebar))
+    open(os.path.join(out_dir, CHANGELOG), "w", encoding="utf-8").write(changelog_page(lang, entries, parts))
 
     missing = 0
     for i, (title, fname, mdpath) in enumerate(entries):
