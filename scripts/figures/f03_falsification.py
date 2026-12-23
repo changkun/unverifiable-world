@@ -29,7 +29,7 @@ def build(lang="zh"):
 
     bw, bh, by = 350, 250, 90
     if en:
-        bw = 410
+        bw = 385
     lx, rx = 20, W - 20 - bw
 
     # 左：证实之路（够不到）
@@ -44,11 +44,11 @@ def build(lang="zh"):
     ], size=14, fill=MUTED, lh=1.7)
     if en:
         s.textbox(lx + bw / 2, by + bh - 46, [
-            'The quantifier "all" demands checking',
-            "infinitely many cases, never reached",
+            '"All" includes swans not yet seen,',
+            "so the checking never ends",
         ], size=12.5, fill=STROKES[3], lh=1.35)
     else:
-        s.text(lx + bw / 2, by + bh - 30, "量词「所有」要检遍无穷，永远够不到",
+        s.text(lx + bw / 2, by + bh - 30, "「所有」包括还没见到的天鹅，永远查不完",
                size=13, fill=STROKES[3])
 
     # 右：证伪之路（一击）
@@ -57,7 +57,7 @@ def build(lang="zh"):
            size=18, weight="bold")
     s.textbox(rx + bw / 2, by + 90, [
         t("见 1 只黑天鹅 ✗", "See 1 black swan ✗"),
-        t("命题当即被推翻", "The statement is overturned completely"),
+        t("命题当即被推翻", "The statement is refuted at once"),
     ], size=15, fill=INK, lh=1.9)
     if en:
         s.text(rx + bw / 2, by + bh - 30,
@@ -70,8 +70,8 @@ def build(lang="zh"):
     # 中间不对称标记
     s.text(W / 2, by + bh / 2, "≠", size=30, weight="bold", fill=INK)
 
-    s.text(W / 2, H - 18, t("科学只能不被证伪，不能被证实",
-                            "Science can never be verified, only left unfalsified"),
+    s.text(W / 2, H - 18, t("理论无法被证实，至多尚未被证伪",
+                            "A theory can never be verified, only left unfalsified"),
            size=14, fill=MUTED, italic=True)
 
     out_path = os.path.abspath(OUT)

@@ -1,14 +1,16 @@
 # Chapter 3: Falsifiable, Not Verifiable
 
-> **Thesis:** Empirical science, the most disciplined way humans have of seeking knowledge, rests on a public admission: a theory can never be verified, only left unfalsified.
+> **Thesis:** Empirical science, which tests ideas by observation and experiment, is the most disciplined way humans have of seeking knowledge. It rests on a public admission: a theory can never be verified, only left unfalsified, that is, not yet overturned by evidence.
 
-The previous chapter asked whether humans have a mature, disciplined way of living with the unverifiable over the long run. They do: empirical science. The most surprising thing about it is that its first principle is not a claim that it can establish the truth. It is a public admission that it never can.
+The previous chapter ended with a question: do humans have a mature, disciplined way of working, over the long run, with what cannot be verified? They do: empirical science. The surprising thing is its first principle. Science does not claim that it can establish the truth; it admits openly that it never can.
 
 ## A Black Swan
 
-"All swans are white." You have seen a thousand white swans, then a million, and this universal statement is still not verified, because the next swan might be black. Yet a single black swan is enough to overturn it completely. This is not a made-up example. In Europe, "all swans are white" was long taken as unquestioned common sense, until in 1697 a Dutch expedition saw a black swan for the first time, in Western Australia, and that "certainty" collapsed overnight.
+"All swans are white." A sentence like this, about every case, is called a universal statement. You have seen a thousand white swans, then a million, and it is still not verified, because the next swan might be black. Yet a single black swan is enough to overturn it. This is not a made-up example. In Europe, "all swans are white" was long taken as unquestioned common sense. In 1697 a Dutch expedition led by Willem de Vlamingh saw black swans on a river in Western Australia, and the common sense turned out to be wrong.
 
-This asymmetry is the pivot of the whole chapter. To verify a universal statement, you must check every case it covers. Those cases are usually infinite, open, and in the future, so it cannot be done. To falsify the statement, one counterexample is enough. In the language of logic, no finite set of observations can establish $\forall x\,P(x)$, but a single $\exists x\,\lnot P(x)$ is enough to shatter it. The whole discipline of science is built on recognizing and exploiting this asymmetry.
+This asymmetry is where the whole chapter starts. To verify a universal statement, you must check every case it covers. Those cases usually have no end, and some lie in the future, so it cannot be done. To falsify the statement, one counterexample is enough. In the notation of logic, let $W(x)$ stand for "swan $x$ is white." "All swans are white" is written $\forall x\,W(x)$, where $\forall$ reads "for every." As long as some swans remain unseen, no finite number of observations can establish it. "Some swan is not white" is written $\exists x\,\lnot W(x)$, where $\exists$ reads "there is" and $\lnot$ reads "not." Once this second statement holds, the first is overturned. The scientific method described in this chapter is built on recognizing and using this asymmetry.
+
+The figure puts the two paths side by side. In the web version you can try it with the buttons. The "confidence" there is only an illustration, not a calculated probability: after $n$ white swans it shows $n/(n+1)$, up to 99%.
 
 ![The asymmetry between verification and falsification](../figures/f03-falsification.svg)
 
@@ -16,7 +18,7 @@ This asymmetry is the pivot of the whole chapter. To verify a universal statemen
 <div class="uvw-live" hidden>
 <div class="uvw-claim">
 <span class="uvw-claim-text">&ldquo;All swans are white&rdquo;</span>
-<span class="uvw-state uvw-state-open">Not falsified</span>
+<span class="uvw-state uvw-state-open">Not yet falsified</span>
 </div>
 <div class="uvw-bar" role="img" aria-label="Confidence progress bar">
 <div class="uvw-bar-fill"></div>
@@ -80,17 +82,17 @@ pct.textContent='0%';
 state.textContent='Falsified';
 state.className='uvw-state uvw-state-broken';
 vCount.textContent=n;
-note.textContent='One black swan is enough. A universal claim closes the moment a single counterexample appears, and no number of white swans can reopen it.';
+note.textContent='One black swan is enough: a single counterexample overturns the universal statement, however many white swans came before it.';
 return;
 }
 var c=Math.min(conf(),CAP);
 fill.style.width=c.toFixed(1)+'%';
 pct.textContent=Math.round(c)+'%';
-state.textContent=n===0?'Not falsified':'Still not verified';
+state.textContent=n===0?'Not yet falsified':'Still not verified';
 state.className='uvw-state uvw-state-open';
 vCount.textContent=n;
-if(n===0){note.textContent='Click "Add a white swan" and watch confidence creep upward yet never reach 100%.';}
-else{note.textContent='White swan '+n+': confidence rises to '+Math.round(c)+'%, always a step short. No amount of confirmation can verify a universal claim.';}
+if(n===0){note.textContent='Click "Add a white swan" and watch the confidence rise step by step without ever reaching 100%.';}
+else{note.textContent='White swans seen: '+n+'. Confidence: '+Math.round(c)+'%, still short of 100%. No number of white swans can verify this universal statement.';}
 }
 function addSwan(cls){var s=document.createElement('span');s.className='uvw-swan '+cls;stream.appendChild(s);}
 function setDisabled(d){bWhite.disabled=d;bBlack.disabled=d;}
@@ -103,47 +105,60 @@ render();
 
 ## Hume and the Problem of Induction
 
-Hume got to the root of this in 1739<sup class="cite"><a href="#ref-4">4</a></sup>. What entitles us to believe that a regularity that held in the past will go on holding in the future? Logic gives no warrant for it. From "the sun has risen every day in the past" you cannot infer "the sun must rise tomorrow," because that inference already assumes that past patterns will continue into the future, which is what was to be proved. Induction has no logical guarantee. Hume's conclusion is calm and complete: what we rely on is habit, not proof.
+Why can no amount of looking verify the statement? Hume gave the reason in 1739<sup class="cite"><a href="#ref-4">4</a></sup>. What entitles us to believe that a regularity that held in the past will go on holding in the future? Logic gives no support for it. From "the sun has risen every day in the past" it does not follow that the sun must rise tomorrow. That inference already assumes that past patterns will continue into the future, which is what was to be proved. Inferring what we have not seen from what we have seen is called induction. Induction has no logical guarantee. Hume's conclusion was that what we rely on is habit, not proof.
 
-This is the philosophical footing of the "future" break in Chapter 1. All knowledge of the world's general regularities is built on a finite past, so none of it can be verified in advance. If science is to count as knowledge, it cannot make verification its goal, because that goal is out of reach.
+Chapter 1 listed four places where complete verification breaks down, and this is the reason behind the one called "the future." All knowledge of the world's general regularities comes from a finite past, so none of it can be verified in advance. Science therefore cannot make verification its goal, because that goal is out of reach.
 
-## Popper's Way Out
+## Popper: Falsification Instead of Verification
 
-In 1934 Popper<sup class="cite"><a href="#ref-1">1</a></sup> (writing in German) offered a way out: since verification cannot be had, stop demanding it, and use falsification instead. Whether a theory is scientific does not depend on how much evidence supports it, since support can always be found. It depends on whether the theory sticks its neck out and makes risky predictions that could turn out wrong. Astrology, like any doctrine that can explain away everything, is unfalsifiable and therefore unscientific. General relativity predicted that the sun's gravity would bend starlight by a specific angle, and the 1919 eclipse observations might well have measured a different value and refuted the prediction. The theory was good science because it dared to risk being overturned.
+In 1934 Popper<sup class="cite"><a href="#ref-1">1</a></sup> (writing in German) offered a way out: since verification cannot be had, stop demanding it, and use falsification instead. Whether a theory is scientific does not depend on how much evidence supports it, since support can always be found. It depends on whether the theory makes predictions that could turn out wrong. He later contrasted two examples<sup class="cite"><a href="#ref-2">2</a></sup>. Astrology words its prophecies so vaguely that any outcome can be explained away. A doctrine like that cannot be falsified, so it is not science. General relativity, by contrast, predicted that the sun's gravity would bend starlight by a specific angle. The 1919 eclipse observations might well have measured a different value and refuted the prediction (in fact they agreed with it). The theory was good science because it took the risk of being overturned.
 
-So science became a machine built for living with the unverifiable. It never claims to have proved anything. It says only that this theory has not yet been falsified, so we will use it for now. This is a posture, one that trades the unmeasurable "true" for the measurable "not yet overturned." Look familiar? It is the same proxy substitution the mathematician uses in Chapter 7, carried up to the level of epistemology.
+On this view, science never claims to have proved a theory. It says only that the theory has not yet been falsified, so we will use it for now. In other words, "is it true?" cannot be checked, so science asks a question that can: "has it been overturned?" Replacing something you cannot check with something you can is one of this book's eight moves, called proxy substitution. The mathematician in Chapter 7 will do the same.
 
 ## A Necessary Qualification
 
-This needs to be said plainly, and right away: Popper's falsificationism is far from settled in the philosophy of science. This book treats it as a clear point of entry, not as the final word.
+Popper's position is called falsificationism, and it is far from settled in the philosophy of science. This book treats it as a clear point of entry, not as the final word.
 
-The strongest objection comes from the holism of Duhem and Quine (also called the Quine-Duhem thesis). Duhem in 1906<sup class="cite"><a href="#ref-10">10</a></sup> and Quine in 1951<sup class="cite"><a href="#ref-9">9</a></sup> pointed out that you can never test a hypothesis in isolation. Every prediction depends on a large bundle of auxiliary assumptions (the instrument works, the background conditions hold, the approximation is reasonable). When an experiment fails, you can always shift the blame to one of those auxiliary assumptions and keep the core hypothesis intact. So the picture in which "a single counterexample cleanly overturns a theory" is not as clean as it looks. Kuhn in 1962<sup class="cite"><a href="#ref-5">5</a></sup> went further. During periods of normal science, he argued, scientists are in no hurry to falsify anything. Anomalies are set aside until a crisis in the paradigm brings about a revolutionary replacement. Lakatos in 1970<sup class="cite"><a href="#ref-6">6</a></sup> replaced black-and-white falsification with the progress or degeneration of a "research programme." Feyerabend<sup class="cite"><a href="#ref-7">7</a></sup> rejected any unified method at all. Another route is Bayesian confirmation theory<sup class="cite"><a href="#ref-24">24</a></sup>. It wants no yes-or-no verdict, and instead treats evidence as something that adjusts the probability of a belief,
+The strongest objection comes from the holism of Duhem and Quine (also called the Quine-Duhem thesis). Duhem in 1906<sup class="cite"><a href="#ref-10">10</a></sup> and Quine in 1951<sup class="cite"><a href="#ref-9">9</a></sup> pointed out that no hypothesis can be tested on its own. Every prediction depends on many auxiliary assumptions: the instrument works, the background conditions hold, the approximation is reasonable. When an experiment fails, you can always blame one of those auxiliary assumptions and keep the core hypothesis intact. So the picture in which "a single counterexample cleanly overturns a theory" is not as clean as it looks.
 
-$$P(H\mid e)=\frac{P(e\mid H)\,P(H)}{P(e)},$$
+Kuhn in 1962<sup class="cite"><a href="#ref-5">5</a></sup> went further. Scientists normally work inside an accepted framework, which he called a paradigm, and he called such periods normal science. During normal science they are in no hurry to falsify anything, and anomalies, results that do not fit the theory, are set aside. Only when anomalies pile up into a crisis does a revolution come, and a new paradigm replaces the old one. Lakatos in 1970<sup class="cite"><a href="#ref-6">6</a></sup> also gave up black-and-white falsification. What he judged was a whole "research programme," a series of theories built around the same core: over time, is it progressing or degenerating? Feyerabend<sup class="cite"><a href="#ref-7">7</a></sup> was more radical and rejected any unified method at all.
 
-which in turn anticipates the later move of calibration. Mayo's "severe testing"<sup class="cite"><a href="#ref-14">14</a></sup> is a refined heir to falsificationism, while Stanford<sup class="cite"><a href="#ref-19">19</a></sup> reminds us that many "unconceived alternatives" still lie beyond our view.
+Another route is Bayesian confirmation theory<sup class="cite"><a href="#ref-24">24</a></sup>. It does not rule that a hypothesis holds or fails. Instead it uses evidence to raise or lower the probability with which we believe it:
 
-Laying out these disputes does not demolish Popper. It does what this book ought to do: state a powerful framework while marking its limits. The whole book sets out to practice that same posture.
+$$P(H\mid e)=\frac{P(e\mid H)\,P(H)}{P(e)}.$$
+
+Here $H$ is the hypothesis and $e$ is the evidence. $P(H)$ is how strongly we believe $H$ before seeing the evidence, and $P(H\mid e)$ is how strongly we believe it afterward. $P(e\mid H)$ is the probability of such evidence if $H$ holds, and $P(e)$ is its probability overall. If the evidence is more likely under $H$ than overall, belief in $H$ goes up. Writing trust as a probability is also the starting point of the later move of calibration. Calibration asks that when you say you are 70 percent sure, you are right about 70 percent of the time.
+
+Mayo's "severe testing"<sup class="cite"><a href="#ref-14">14</a></sup> carries on and improves falsificationism. A hypothesis deserves acceptance only after it has passed a test that it would very probably have failed if it were false. The philosopher Kyle Stanford<sup class="cite"><a href="#ref-19">19</a></sup> reminds us that there are many explanations nobody has ever thought of, which he calls "unconceived alternatives."
+
+Laying out these disputes is not meant to demolish Popper. This book ought to treat its own claims the same way: state a powerful framework, and say where its limits are.
 
 ## Science Found These Moves Long Ago
 
-Here is what this chapter really gives the book. Look at the everyday machinery of science through the lens of the eight moves, and you find that science worked out several of them long ago, under other names.
+Later chapters set out eight moves for coping with what cannot be verified. Look at the everyday institutions of science with them in mind, and you find that science has long used several of them, under other names:
 
-Peer review is redundancy and consensus. It distrusts any single judge, uses several independent reviewers, and looks for agreement among them. Replication is also redundancy: a result is not taken seriously until someone else reproduces it independently, somewhere else. Preregistration is an audit trail. The hypothesis and the analysis plan are registered before anyone sees the data, so the target cannot be moved afterward and noise cannot be talked up into a signal. Confidence intervals and error statistics are certificates and bounds. They do not claim that a statement is true, only that a bounded guarantee holds at a stated confidence level. Double-blinding and randomization are defenses against the fifth face (adversarial), where the adversary is often the researcher's own bias and expectations. The significance threshold is a crude form of calibration.
+- **Peer review** is redundancy and consensus. It does not trust any single judge; it asks several independent reviewers and looks for agreement among them.
+- **Replication** is also redundancy. The rule is that a result is not taken seriously until someone else reproduces it independently, somewhere else.
+- **Preregistration** is an audit trail, a record that can be checked afterward. The hypothesis and the analysis plan are registered before anyone sees the data. If the target is moved later, or noise is presented as a finding, anyone can see it by comparing with the record.
+- **Confidence intervals and error statistics** are certificates and bounds, guarantees that hold within stated limits. They do not claim that a statement is true, only how large the error may be. A 95% confidence interval, for example, means this: if the same procedure is repeated on many samples, about 95% of the intervals will contain the true value.
+- **Double-blinding and randomization** are defenses against the fifth face, the adversarial, in which someone is working to defeat your check. Here the adversary is often the researcher's own bias and expectations. Randomization lets chance decide who goes into which group. Double-blinding keeps both participants and researchers from knowing who received the real treatment.
+- **The significance threshold** is a crude form of calibration. It fixes in advance how large a chance of a false alarm we accept when there is in fact no effect, usually 5%.
 
-In other words, humanity's most serious enterprise of inquiry is itself a living example of this book's convergence claim. This is the book's first hint, and a weighty one. The unverifiability that science faces (about general regularities, about the future) has its own particular source. Yet the responses science has been forced into rhyme with the responses in software, mathematics, and organizations.
+The unverifiability that science faces has its own source: general regularities and the future can never be checked in full. Yet the responses science has been forced into closely resemble the responses in software, mathematics, and organizations. That is this book's claim: the sources differ, but the responses converge, again and again, on the same small set. Science is the first example, and a weighty one.
 
-## When the Machine Fails: The Replication Crisis
+## When Self-Correction Fails: The Replication Crisis
 
-Looking at it the other way around makes this clearer. When these moves are weakened, science stops correcting itself, and the result is the replication crisis. Ioannidis's 2005 paper<sup class="cite"><a href="#ref-28">28</a></sup>, "Why Most Published Research Findings Are False," made the problem plain, and so did the Open Science Collaboration's 2015 large-scale replication<sup class="cite"><a href="#ref-29">29</a></sup> of a hundred psychology studies. Of those studies, 97 percent had originally reported significant results, yet when they were redone, only about thirty-six still held, fewer than half. The machine spins in neutral when preregistration is missing (so the target can be moved afterward), when samples are too small, when publication bias lets only the attractive results through, and when few people take on the thankless work of replication.
+Looking at it the other way around makes this clearer. When these moves are weakened, science stops correcting its own errors. That is how the replication crisis came about: many published results could not be obtained again when others redid the work. In 2005 Ioannidis<sup class="cite"><a href="#ref-28">28</a></sup> published a paper titled "Why Most Published Research Findings Are False." Using a statistical model, he calculated that in many fields false findings may outnumber true ones. In 2015 the Open Science Collaboration<sup class="cite"><a href="#ref-29">29</a></sup> actually redid a hundred psychology studies. Of the original studies, 97 had reported significant results, meaning results that by statistical convention are not put down to chance. When they were redone, only 35 of those 97 (about 36%) were significant again, fewer than half.
 
-The diagnosis and the repair are both written in the language of those moves: restoring preregistration (putting the audit trail back), encouraging and rewarding replication (putting redundancy back), registered reports, and more severe testing. The problem and the remedy come down to the same vocabulary. This point returns in Chapter 10, on borrowed judgment, and in Chapter 12, on audit trails and auditing.
+Science's self-correction fails in circumstances like these. Preregistration is missing, so the target can be moved afterward. Samples are too small. Journals publish mostly attractive results (publication bias). Replication is thankless work, and few people take it on.
+
+The diagnosis and the repair both use these same moves: introducing preregistration (audit trail), encouraging and rewarding replication (redundancy), and making tests more severe. Another practice is the registered report, where the journal decides whether to publish before the results are in. This point returns in Chapter 10, on borrowed judgment, and in Chapter 12, on audit trails and auditing.
 
 ## What Comes Next
 
-Science has shown one thing: you can seek knowledge in a disciplined way in a world without verification, and wherever this is done well, it relies on these same moves. That is a proof of concept for the whole book.
+Science has shown one thing: you can seek knowledge in a disciplined way even when you cannot verify, and wherever this is done well, it relies on these same moves. For this book, that is a precedent that already works.
 
-But there is a trap here too. All five faces wear the same expression, "I cannot check it," and the moves for handling them look so alike that a very tempting thought arises: why not just declare that unverifiability is one problem, with one unified solution? About the problem, this thought is wrong. About the response, it stumbles onto something right. The next chapter is devoted to this temptation.
+But there is a trap here too. The five faces of Chapter 2 all look like "I cannot check it," and the moves for handling them are so alike. So a very tempting thought arises: why not just say that unverifiability is one problem, with one unified solution? About the problem, this thought is wrong. About the response, it happens to be right. The next chapter is devoted to this temptation.
 
 ---
 
@@ -152,7 +167,7 @@ But there is a trap here too. All five faces wear the same expression, "I cannot
 > Waypoints: 1. historical scientific judgment; 2. theoretically studied material; 3. how science progresses; 4. how to live in an unverifiable world. This section was checked source by source.
 
 1. K. Popper (1959). *The Logic of Scientific Discovery*. Hutchinson. [Google Books](https://books.google.com/books?id=iucRkAEACAAJ) [2][3]
-   Popper here sets out falsificationism systematically: a scientific theory cannot be empirically verified, only refuted, so falsifiability becomes the line between science and non-science. The original German edition, *Logik der Forschung*, was published by Springer in Vienna, with the copyright page marked 1935 though it actually appeared in late 1934 (hence often dated 1934); this English edition was substantially revised and expanded by the author himself. The section "Popper's Way Out" is built directly on this, and the reader should attend above all to the epistemological posture of replacing "verification" with "not yet falsified."
+   Popper here sets out falsificationism systematically: a scientific theory cannot be empirically verified, only refuted, so falsifiability becomes the line between science and non-science. The original German edition, *Logik der Forschung*, was published by Springer in Vienna, with the copyright page marked 1935 though it actually appeared in late 1934 (hence often dated 1934); this English edition was substantially revised and expanded by the author himself. The section "Popper: Falsification Instead of Verification" is built directly on this, and the reader should attend above all to the epistemological posture of replacing "verification" with "not yet falsified."
 
 2. K. Popper (1963). *Conjectures and Refutations: The Growth of Scientific Knowledge*. Routledge and Kegan Paul. [Google Books](https://books.google.com/books?id=IENmxiVBaSoC) [3]
    This essay collection unfolds falsificationism into a whole view of the growth of knowledge: knowledge advances through bold conjecture and merciless refutation, and the growth of science is not the accumulation of confirmations but the ceaseless weeding out of errors. Compared with the logical skeleton of the earlier work, it shows more vividly how "trial and error" drives scientific progress, and is good reading for understanding this chapter's waypoint of how science progresses.
@@ -233,7 +248,7 @@ But there is a trap here too. All five faces wear the same expression, "I cannot
     Cartwright argues that the fundamental laws of physics are universal and elegant precisely because they do not faithfully describe the real world but rather describe highly idealized models; the more fundamental a law, the greater its explanatory power, yet the more it "lies" in description. She turns instead to value the concrete laws and causal capacities closer to the phenomena, reminding the reader that the "truth" of scientific laws is far more complex than usually supposed, deepening this chapter's reflection on the relation between theory and world.
 
 28. J. P. A. Ioannidis (2005). "Why Most Published Research Findings Are False." *PLoS Medicine*, 2(8), e124. doi:[10.1371/journal.pmed.0020124](https://doi.org/10.1371/journal.pmed.0020124) [3][4]
-    Ioannidis argues, through concise statistical modeling, that in fields with small effect sizes, flexible study designs, and rampant publication bias, the probability that a published "positive" finding is false is often higher than the probability that it is true, and false positives can systematically outnumber true ones. It is a founding document of the replication crisis, and the core evidence for this chapter's section "When the Machine Fails," showing how science's self-correction spins in neutral once it is weakened.
+    Ioannidis argues, through concise statistical modeling, that in fields with small effect sizes, flexible study designs, and rampant publication bias, the probability that a published "positive" finding is false is often higher than the probability that it is true, and false positives can systematically outnumber true ones. It is a founding document of the replication crisis, and the core evidence for this chapter's section "When Self-Correction Fails," showing how science's self-correction spins in neutral once it is weakened.
 
 29. Open Science Collaboration (2015). "Estimating the Reproducibility of Psychological Science." *Science*, 349(6251), aac4716. doi:[10.1126/science.aac4716](https://doi.org/10.1126/science.aac4716) [3][4]
     The Open Science Collaboration, coordinating over a hundred researchers, conducted systematic direct replications of a hundred published psychology studies, with the result that fewer than half successfully reproduced the original effect, and the reproduced effects were generally weaker than originally reported. It turns the replication crisis from argument into large-scale evidence, the empirical core of this chapter's "replication crisis" section, and underscores why moves such as replication and preregistration are indispensable.
