@@ -1,7 +1,6 @@
 // Where bookkit's build calls into this book (book.config.ts lists these hooks): the
 // head tags of pages without a synopsis, the author's name in the English footer, the
-// references of the English edition, line breaks, the addresses of the first edition, and
-// the book's own address.
+// references of the English edition, line breaks, and the addresses of the first edition.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -235,38 +234,6 @@ export function oldAddresses(): Hooks {
         else if (old !== "changelog") put(`en/${old}.html`, `${now}.html`);
       }
       if (!langs.includes("en")) put("en/index.html", "../zh/index.html");
-    },
-  };
-}
-
-// The book's own address opens an edition in the reader's language, chosen as changkun.de's
-// books page and blog choose theirs: the last choice made there (`lang` in localStorage),
-// then the first of the browser's languages that is English or Chinese, then English.
-// WeChat's browser gets Chinese. Without scripts, it opens the original, as the engine's
-// page does.
-export const OPEN_EDITION = `(function () {
-  var l = null;
-  try { l = localStorage.getItem("lang"); } catch (e) {}
-  if (l !== "zh" && l !== "en") {
-    var first = (navigator.languages || [navigator.language || ""]).filter(function (s) { return /^(zh|en)\\b/i.test(s); })[0] || "en";
-    l = /MicroMessenger/i.test(navigator.userAgent) || /^zh/i.test(first) ? "zh" : "en";
-  }
-  location.replace(l + "/index.html");
-})();`;
-
-export function bareAddress(): Hooks {
-  return {
-    write(ctx: BuildCtx, editions: EditionRender[]) {
-      const title = (lang: string) => editions.find((e) => e.lang === lang)?.book.title;
-      const zh = title("zh");
-      const en = title("en");
-      if (!zh || !en) return;
-      // The engine's checks pass over a page that has this refresh near its start.
-      writeFileSync(join(ctx.out, "index.html"), `<!doctype html><meta charset="utf-8"><title>${zh} · ${en}</title><noscript><meta http-equiv="refresh" content="0; url=zh/index.html"></noscript>
-<script>${OPEN_EDITION}</script>
-<link rel="alternate" hreflang="zh" href="zh/index.html"><link rel="alternate" hreflang="en" href="en/index.html">
-<p><a href="zh/index.html" lang="zh">${zh}</a></p><p><a href="en/index.html" lang="en">${en}</a></p>
-`);
     },
   };
 }
