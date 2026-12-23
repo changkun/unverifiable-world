@@ -20,19 +20,19 @@ def build(lang="zh"):
     rows = [
         (t("不可判定", "Undecidable"),
          t("原则上没有判定算法", ["in principle there exists", "no algorithm to decide it"]),
-         t("永无完整解，只能退求切片", ["never a complete solution,", "only a retreat to slices"])),
+         t("永无完整解，只能验证一部分", ["never a complete solution,", "only a limited part can be checked"])),
         (t("难解", "Intractable"),
          t("有算法，但代价随规模爆炸", ["an algorithm exists, but its", "cost explodes with scale"]),
-         t("用代价换精度，近似与随机", ["cost traded for precision,", "approximation, randomization"])),
+         t("降低要求以减少代价：近似、随机", ["ask for less to cut the cost:", "approximation, randomization"])),
         (t("部分可观测", "Partially observable"),
          t("据以验证的状态被隐藏", ["the state you would verify", "against is hidden from you"]),
          t("维持信念分布，主动探查", ["infer a belief distribution,", "probe actively"])),
         (t("预算受限", "Budget-constrained"),
          t("可验，但缺时间 / 算力 / 样本", ["verifiable, but you lack", "time / compute / samples"]),
-         t("随资源消退，把预算最优分配", ["recedes as resources grow;", "allocate the budget optimally"])),
+         t("随资源增加而减轻，关键在分配", ["eases as resources grow;", "allocate the budget optimally"])),
         (t("对抗", "Adversarial"),
          t("系统主动挫败你的验证", ["the system actively works", "to defeat your verification"]),
-         t("当成博弈，最坏情形与随机化", ["a game of chess, won by", "strategy and randomization"])),
+         t("当成博弈，最坏情形与随机化", ["a game against an opponent:", "plan for the worst case, randomize"])),
     ]
 
     W = 1060 if en else 860
@@ -49,11 +49,11 @@ def build(lang="zh"):
     if en:
         cols = [(t("处境", "Face"), 200),
                 (t("判据", "Criterion"), 416),
-                (t("补救手段", "Remedy (the cure available)"), 416)]
+                (t("补救手段", "Remedy"), 416)]
     else:
         cols = [(t("处境", "Face"), 150),
                 (t("判据", "Criterion"), 360),
-                (t("补救手段", "Remedy (the cure available)"), 336)]
+                (t("补救手段", "Remedy"), 322)]
     y = 56
     # 表头
     cx = x0
@@ -78,7 +78,7 @@ def build(lang="zh"):
         y += rh
 
     s.text(W / 2, y + 24,
-           t("把任一种错认成另一种，就会掏出错误的工具",
+           t("把任一种错认成另一种，就会用错工具",
              "Mistake one face for another, and you reach for the wrong tool"),
            size=13.5, fill=MUTED, italic=True)
 
