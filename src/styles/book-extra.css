@@ -11,6 +11,10 @@
 /* The English subtitle breaks after "Acting", clear of the circles drawn beside it. */
 :lang(en) .bc-sub { max-width: 17ch; }
 
+/* The book's English name needs three lines in the header of the narrowest phones at the
+   engine's 15px; a smaller size keeps it in two. */
+@media (max-width: 339px) { .topbar-site .brand:lang(en) { font-size: 13px; } }
+
 /* On a phone the engine lets the name of a figure's control wrap; beside a menu it is one
    word or two and stays whole. */
 .fig-ctl:has(select) .fig-ctl-name { white-space: nowrap; flex-shrink: 0; }
