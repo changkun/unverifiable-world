@@ -4,7 +4,7 @@
 
 import { existsSync } from "node:fs";
 import { defineBook } from "bookkit/config.ts";
-import { englishRefs, footerAuthor, frameInContents, head, lines, oldAddresses, refNotes } from "./src/hooks.ts";
+import { bareAddress, englishRefs, footerAuthor, frameInContents, head, lines, oldAddresses, refNotes } from "./src/hooks.ts";
 
 export default defineBook({
   bookkit: "9ad028e08c7d82760858d69e752e47dc8e9f3622",
@@ -44,7 +44,7 @@ export default defineBook({
   // The cover breaks the Chinese title between its two phrases and the English subtitle
   // after "Acting", as the landing page does.
   ogCss: { zh: '.bc-title { font-size: 0 !important } .bc-title::before { content: "这个无法\\A 验证的世界"; white-space: pre; font-size: 37px }', en: ".bc-sub { max-width: 17ch !important }" },
-  hooks: [englishRefs(), footerAuthor({ en: "Changkun Ou" }), refNotes(), lines(), frameInContents(), oldAddresses(), head({
+  hooks: [englishRefs(), footerAuthor({ en: "Changkun Ou" }), refNotes(), lines(), frameInContents(), oldAddresses(), bareAddress(), head({
     zh: "大多数重要的事无法真正验证。先弄清楚缺的是什么，才知道该怎么办。",
     en: "Most things that matter cannot be verified. Knowing what is missing tells you what to do.",
   })],
