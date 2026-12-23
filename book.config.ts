@@ -1,0 +1,38 @@
+// What this book tells bookkit, the engine in a checkout beside this repository
+// (../bookkit; its README documents every key). The structure of each edition is
+// <lang>/book.yml; this file holds the rest.
+
+import { existsSync } from "node:fs";
+import { defineBook } from "bookkit/config.ts";
+import { footerAuthor, frameInContents, head, lines, oldAddresses, refNotes } from "./src/hooks.ts";
+
+export default defineBook({
+  bookkit: "9ad028e08c7d82760858d69e752e47dc8e9f3622",
+  // The Chinese edition is the original; the English one follows it once it exists.
+  editions: existsSync(new URL("./en/book.yml", import.meta.url)) ? ["zh", "en"] : ["zh"],
+  original: "zh",
+  cover: "src/cover.ts",
+  css: ["src/styles/book-extra.css"],
+  titleNumber: true,
+  checks: { status: true, brief: false },
+  tables: { keep: 8 },
+  // Magenta, the ink that sea charts keep for compass roses and warnings.
+  theme: {
+    accent: "#9a2a6c", "accent-ink": "#7d1f57", "accent-soft": "#f9ecf4",
+    dark: { accent: "#e58fc0", "accent-ink": "#efb3d5", "accent-soft": "#371f2d" },
+  },
+  header: { logo: "src/styles/logo.svg", repo: false },
+  footer: {
+    // The licence the book has had since its first edition.
+    license: { name: "CC BY-NC-ND 4.0", url: "https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hans" },
+    author: { name: "欧长坤", url: "https://changkun.de" },
+    org: { name: "Latere AI", url: "https://latere.ai", mark: "src/styles/latere-mark.svg" },
+    source: false,
+  },
+  // The cover breaks the title between its two phrases, as the landing page does.
+  ogCss: { zh: '.bc-title { font-size: 0 !important } .bc-title::before { content: "这个无法\\A 验证的世界"; white-space: pre; font-size: 37px }' },
+  hooks: [footerAuthor({ en: "Changkun Ou" }), refNotes(), lines(), frameInContents(), oldAddresses(), head({
+    zh: "大多数重要的事无法真正验证。先弄清楚缺的是什么，才知道该怎么办。",
+    en: "Most things that matter cannot be verified. Knowing what is missing tells you what to do.",
+  })],
+});

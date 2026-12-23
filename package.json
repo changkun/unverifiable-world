@@ -1,0 +1,25 @@
+{
+  "name": "unverifiable-world",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A book on judging and acting when nothing can prove you right.",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "build": "bookkit build",
+    "dev": "bookkit dev",
+    "test": "node --test 'test/*.test.ts'",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "bookkit": "file:../bookkit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.4",
+    "playwright-core": "1.63.0",
+    "typescript": "^7.0.2"
+  },
+  "license": "CC-BY-NC-ND-4.0"
+}
