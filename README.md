@@ -18,11 +18,11 @@ A preface and seventeen chapters in five parts, with two appendices that can be 
 
 | Part | Chapters |
 |---|---|
-| What verification is | 1 What counts as verified, 2 Why the evidence is missing |
+| Verification and evidence | 1 What counts as verified, 2 Why the evidence is missing |
 | Changing the question | 3 Guarantees with a range, 4 Equivalent questions, 5 Stand-in measures, 6 Making things checkable |
 | Judging from partial evidence | 7 Sampling, 8 Other people's judgment, 9 Trust and guarantees, 10 Probability |
 | Preparing for error | 11 Limiting loss, 12 Keeping records |
-| Using them together | 13 Science, 14 Checks that others have learned, 15 Writing faster than checking, 16 Where this book may be wrong, 17 Deciding |
+| Using the methods together | 13 Science, 14 Checks that people learn to pass, 15 Writing faster than checking, 16 Where this book may be wrong, 17 Deciding |
 | Appendices | A Limits set by mathematics, B When many judges are reliable |
 
 ## Working on the book
@@ -40,9 +40,11 @@ make deploy   # build from the last commit, check in a browser, publish
 
 ## Layout
 
-- `zh/`: the text, one Markdown file per chapter, ordered by `zh/book.yml`.
-- `refs/`: the works cited, one BibTeX file per part. The field `about` is the note shown
-  under a reference.
+- `zh/`, `en/`: the text of each edition, one Markdown file per chapter at the same path in
+  both, ordered by `book.yml`. A change to one belongs in the other in the same commit.
+- `refs/`: the works cited, one BibTeX file per part. The fields
+  `about` and `about-en` are the note shown under a reference. `en.bib` repeats, under
+  `<key>-en`, the entries that name an author or publisher in Chinese.
 - `src/figures/`: the figures, one TypeScript module each, rendered to SVG at build time.
   `src/sim/` holds the arithmetic behind them, tested in `test/`.
 - `src/cover.ts`, `src/styles/`, `src/hooks.ts`: the cover, the styles this book adds, and
