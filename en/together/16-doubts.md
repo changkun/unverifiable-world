@@ -31,7 +31,7 @@ Looking further back, it is not the only one. The certificate of the inspection 
 
 So the table in [@sec-missing] is missing one row: **someone checks**. The first six rows say whether a thing can be checked. This one says whether anyone did. It sounds ordinary, and it does not come about by itself. When everyone could check something, everyone often believes that someone else has. The way to deal with it is ordinary as well: name a person, give them time, and have them write down what they checked. This has its gap too. There may be a name on the list, and that person may not have looked.
 
-Since the table is missing a row, the first sentence needs correcting. Whether it is missing others, this book does not know.
+Since the table is missing a row, the first sentence needs correcting. An appendix has one more thing that does not fit the table: some measurements very probably have no ready answer before they are made, so there is nothing to be seen or hidden ([@sec-physics]). It is far from everyday decisions, and no row has been added for it. What else is missing, this book does not know.
 
 A single example cannot refute the second sentence, because it says only what to try first. What would refute it is finding that the methods of one row regularly do worse than those of another.
 

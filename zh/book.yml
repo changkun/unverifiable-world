@@ -48,5 +48,7 @@ parts:
 appendices:
   - evidence/a-limits.md
   - judging/b-many.md
+  - evidence/c-physics.md
+  - rewording/d-coarse.md
 back:
   - changelog.md

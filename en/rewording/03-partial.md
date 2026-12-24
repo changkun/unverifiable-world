@@ -50,6 +50,8 @@ A good limited guarantee says three things: what is guaranteed, within what rang
 
 Such sentences sound less comforting than "completely safe", and they are far more useful. They tell you where it is safe to stand. They also tell you which step takes you to where nobody has checked.
 
+Some limited guarantees can be had without knowing the details underneath. To work out how much water a pipe can carry, nobody needs to know how the water molecules move, and it is known at how small a scale this stops working. [@sec-coarse] is about where such guarantees come from and where they end. It can be skipped.
+
 ## Crossing the boundary
 
 Limited guarantees fail most often by being used outside their range without anyone noticing.

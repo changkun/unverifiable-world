@@ -40,6 +40,8 @@ The event is in the past, the standard is clear, and the evidence exists, perhap
 
 This comes in two kinds. In one, nobody is trying to hide anything from you. Inside a patient's body, one more test tells you a little more. In the other, the person who knows has a reason to keep quiet. The seller does not have to lie. Saying nothing is enough. The question then changes from how to check to how to make the seller willing to tell.
 
+Both kinds take for granted that the answer is there and that you just cannot see it. For some measurements at very small scales, even that may not hold. [@sec-physics] is about this and can be skipped.
+
 ## You can afford to check it
 
 Take the engine apart, measure the wear on every part, and many questions are answered. The labor may cost more than the car.

@@ -14,7 +14,7 @@ Published at https://changkun.de/unverifiable-world/. The Chinese edition is the
 
 ## Structure
 
-A preface and seventeen chapters in five parts, with two appendices that can be skipped.
+A preface and seventeen chapters in five parts, with four appendices that can be skipped.
 
 | Part | Chapters |
 |---|---|
@@ -23,7 +23,7 @@ A preface and seventeen chapters in five parts, with two appendices that can be 
 | Judging from partial evidence | 7 Sampling, 8 Other people's judgment, 9 Trust and guarantees, 10 Probability |
 | Preparing for error | 11 Limiting loss, 12 Keeping records |
 | Using the methods together | 13 Science, 14 Checks that people learn to pass, 15 Writing faster than checking, 16 Where this book may be wrong, 17 Deciding |
-| Appendices | A Limits set by mathematics, B When many judges are reliable |
+| Appendices | A Limits set by mathematics, B When many judges are reliable, C Limits set by physics, D Reliable without knowing what lies beneath |
 
 ## Working on the book
 

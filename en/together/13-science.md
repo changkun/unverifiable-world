@@ -66,6 +66,8 @@ In 2002 researchers went through more than six hundred reports that some gene wa
 
 This also shows that "trust the science" is too general. A more useful question is which of these methods a particular field uses today. Are plans registered in advance? Are the data public? Has anyone repeated the work with independent equipment or data? If several of these are true, you can rely more on the conclusion. If none is, do not take it seriously yet.
 
+It also matters which statement has passed the checks. The predictions of quantum mechanics have been tested extremely strictly, and yet physicists still do not agree on what kind of world it describes. [@sec-coarse] discusses this and can be skipped.
+
 ## The used car
 
 Buying a used car does not call for a scientific experiment, but the methods can be combined there as well. Say first what kind of car you want. Look up records that the seller cannot change. Have a mechanic with no ties to the seller look at it. Have the seller put the key statements into the contract. Set some money aside for repairs. Each has its gaps, and together they leave fewer gaps that none of them covers.
