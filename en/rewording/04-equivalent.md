@@ -14,7 +14,7 @@ How often are we this lucky?
 
 ## Many ways to state one hard problem
 
-In 1859 the mathematician Bernhard Riemann conjectured that infinitely many special points all lie on one straight line. The conjecture is closely tied to how the primes are distributed. In more than 160 years nobody has been able to prove it, and the Clay Mathematics Institute offers a million dollars for a proof.
+In 1859 the mathematician Bernhard Riemann conjectured that infinitely many special points all lie on one straight line. The conjecture is closely tied to how the primes are distributed, and the Clay Mathematics Institute offered a million dollars for a proof. For more than 160 years nobody was able to give one. A proof was made public only in November 2026, and the end of this section comes to it. Until then, one of the things people tried was to exchange the conjecture for an equivalent question.
 
 The original statement is hard to understand without university mathematics. But mathematicians have found many statements equivalent to it, and some use only school arithmetic. Here is one that Jeffrey Lagarias gave in 2002 [@lagarias2002].
 
@@ -30,15 +30,19 @@ Lagarias proved this: if even one number larger than 1 has divisors that add up 
 //| fig-cap: Each dot is a number, and its height is the sum of its divisors as a share of the limit. If a single dot reached the top line, the Riemann hypothesis would be false.
 ```
 
-So a deep conjecture has become something a student with a calculator can check number by number. Has it become any easier?
+So a deep conjecture has become something a student with a calculator can check number by number. Did that make it any easier to prove?
 
 No. You can compute up to a million or a trillion without finding a number that exceeds its limit, and these are still only the examples of [@sec-partial]. What has to be proved is "every number", and there are infinitely many. Lagarias himself joked that the E in the number of his problem might stand for "elementary", and that H for "hard" might suit it better.
+
+On November 20, 2026, a mathematician made public a proof of the Riemann hypothesis, found, according to its author, together with the artificial intelligence model Claude [@alpoge2026]. It has more than 17 million lines, written in a form a computer can check step by step. The next day the two organizations behind the checking program and its mathematical library declared that the statement written in the proof is indeed the Riemann hypothesis, and that the proof had passed the check [@leanrh2026]. On November 25 there was a much shorter proof, which passed the check as well [@sutherland2026]. In the sense of [@sec-verified], the conjecture has been verified. But passing a check does not mean that anyone understands why the proof is right. On releasing the proof, its author wrote of not yet having mastered a large body of the mathematics around it. As of December 2026 the proof has also not been published in a journal. The Clay Mathematics Institute says that the way from the announcement to a rigorous human understanding will be hard [@clay2026].
+
+Since the two questions are equivalent, this proof also answers the one Lagarias asked: for every number larger than 1, the divisors add up to less than the limit. Nobody needs to go on computing them one by one.
 
 ## Where the difficulty went
 
 More than a hundred statements equivalent to the Riemann hypothesis are known. Some are about divisors, some about sequences of numbers, some about approximating one kind of curve by another. The mathematician Alain Connes says they are alluring and dangerous. It is easy to be drawn in and to go around from one statement to the next, as if one had fallen into a black hole [@connes2026].
 
-Why did they not make things easier? If two questions always have the same answer, the difficulty usually moves along with the exchange. Sometimes it ends up in the words "every number", sometimes in a quantity that has to be computed exactly.
+Why did more than a hundred statements not make a proof easier? If two questions always have the same answer, the difficulty usually moves along with the exchange. Sometimes it ends up in the words "every number", sometimes in a quantity that has to be computed exactly.
 
 Why did dividing by 9 work? Because someone had already proved something: any number minus the sum of its digits can be divided by 9. The number and its digit sum therefore always leave the same remainder, and one tells you the other. Someone did that work once, and everyone since has been able to use it.
 
@@ -52,6 +56,8 @@ A computer can check a mathematical proof step by step. Suppose we ask it to che
 The proof goes as follows. The Riemann hypothesis is either true or false. If it is true, take the sentence "0 = 0", which is true as well. If it is false, take "0 = 1", which is false as well. In either case there is a sentence that is true or false together with the Riemann hypothesis.
 
 Nothing is wrong with this proof, and it is useless, because it does not say which sentence to take. The person asking wanted "write that sentence down". What was written was "such a sentence exists". As [@sec-verified] said, evidence proves only the sentence as written.
+
+Now that the Riemann hypothesis has a proof, we know that the sentence to take is "0 = 0". We know it from that proof. The few lines above still do not say it.
 :::
 
 ## Four outcomes

@@ -42,9 +42,9 @@ Trying to refute teaches you much more than looking for examples that fit. If yo
 
 When "always" cannot be proved, you can step back and guarantee a part.
 
-Related to Mertens's pattern is a much more famous conjecture, the Riemann hypothesis, which comes up again in the next chapter. It says that infinitely many special points all lie on one straight line. The points can be lined up by height, from low to high. Nobody has been able to prove the conjecture, but the lowest twelve trillion points have been checked one by one. All of them are on the line, and the errors of the calculation were strictly controlled [@platt2021].
+Related to Mertens's pattern is a much more famous conjecture, the Riemann hypothesis of 1859. It says that infinitely many special points all lie on one straight line. The points can be lined up by height, from low to high. For more than 160 years nobody was able to prove it. A study published in 2021 stepped back and checked the lowest twelve trillion points one by one. All of them are on the line, and the errors of the calculation were strictly controlled [@platt2021].
 
-This does not prove the conjecture. It does give a guarantee with a range: up to this height there is no exception. Some calculations that rely on the Riemann hypothesis only use the part below this height. They can use the result safely, without waiting for the conjecture to be proved.
+This did not prove the conjecture. It did give a guarantee with a range: up to this height there is no exception. Some calculations that rely on the Riemann hypothesis only use the part below this height. They could use the result safely at once, without waiting for the conjecture to be proved. A proof was made public only in November 2026, and [@sec-equivalent] comes to it.
 
 A good limited guarantee says three things: what is guaranteed, within what range, and who checked it by what method. Limited guarantees are all around us, though most state only the range. The plate in an elevator says "maximum load 1,000 kg". The leaflet in a medicine box says "safety in children under twelve has not been established". A sign at a bridge gives a weight limit. Who checked it and how is something you have to ask.
 
